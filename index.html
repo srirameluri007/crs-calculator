@@ -1262,7 +1262,7 @@
     }
   };
 
-  var PNP_STRIPE_URL = 'https://buy.stripe.com/5kQ8wIffP4XY1prdjr3sI00';
+  var PNP_STRIPE_URL = 'https://buy.stripe.com/3cI00cc3DfCC3xzfrz3sI01';
   var LAST = {};
   var PANELS = {};
   var SOON = [];
@@ -1309,7 +1309,7 @@
     var guide = el('<div class="pnp-guide" id="guide-' + p.id + '"></div>');
     guide.innerHTML =
       '<div class="pg-lock" id="pglock-' + p.id + '">' +
-        '<h4>🔒 ' + p.tab + ' Nomination Guide — $1.99</h4>' +
+        '<h4>🔒 ' + p.tab + ' Nomination Guide — $4.99</h4>' +
         '<p>Your score above is <b>free</b>. This guide turns it into a plan you can act on — built for ' + p.name + ':</p>' +
         '<ul>' +
           '<li><b>Full requirements checklist</b> — everything ' + p.tab + ' asks for, in plain words</li>' +
@@ -1318,7 +1318,7 @@
           '<li><b>“Talk to your employer” section</b> — the nominee program explained clearly, so you can convince your employer, with a ready-to-send message</li>' +
           '<li><b>Your score breakdown included</b> — the PDF is generated from the answers you entered above</li>' +
         '</ul>' +
-        '<a class="pg-pay" id="pgpay-' + p.id + '" href="' + PNP_STRIPE_URL + '" target="_blank" rel="noopener">Get the ' + p.tab + ' guide · $1.99 via Stripe</a>' +
+        '<a class="pg-pay" id="pgpay-' + p.id + '" href="' + PNP_STRIPE_URL + '" target="_blank" rel="noopener">Get the ' + p.tab + ' guide · $4.99 via Stripe</a>' +
         '<p class="pg-fine">One-time payment, no subscription. Stripe opens in a new tab; after paying, Stripe brings you back to this page and your guide unlocks automatically — your answers are saved and restored for you.</p>' +
       '</div>' +
       '<div class="pg-open hidden" id="pgopen-' + p.id + '">' +
@@ -1360,7 +1360,7 @@
   });
 
 
-  /* ================= PNP NOMINATION GUIDE ($1.99) ================= */
+  /* ================= PNP NOMINATION GUIDE ($4.99) ================= */
   var GUIDE = {
     sinp: {
       reqs: [
@@ -2416,7 +2416,7 @@
         /* possibilities — every PR route from this profile, in plain words */
         var poss=[];
         if(inp.pnp){ poss.push(["Provincial nomination — already in your score","Your +600 nomination points are included in the score above. PNP rounds invite nominated candidates — the most recent PNP round cut off at 673 (Nov 23, 2026)."]); }
-        else { poss.push(["Provincial nomination (PNP) — your biggest single jump","A nomination adds +600 points, taking you from "+res.total+" to "+(res.total+600)+" — above every recent PNP cut-off. Each province scores differently: check your provincial points free in the PNP calculators on this page, and each province’s $1.99 guide shows its nomination steps and employer requirements."]); }
+        else { poss.push(["Provincial nomination (PNP) — your biggest single jump","A nomination adds +600 points, taking you from "+res.total+" to "+(res.total+600)+" — above every recent PNP cut-off. Each province scores differently: check your provincial points free in the PNP calculators on this page, and each province’s $4.99 guide shows its nomination steps and employer requirements."]); }
         if(inp.noc && inp.noc.teer<=3){ poss.push(["Category-based rounds for your occupation","IRCC runs rounds for specific occupation groups (healthcare, STEM, trades, transport, agriculture & agri-food). Your occupation — "+inp.noc.title+" (NOC "+inp.noc.code+") — watch the draws table above: when your group is drawn, cut-offs have run far below general rounds."]); }
         else { poss.push(["Category-based rounds","IRCC runs rounds for specific occupation groups (healthcare, STEM, trades, transport, agriculture & agri-food) with cut-offs far below general rounds. Select your occupation in the finder above so this report can match you precisely."]); }
         var frOk=(lang1Name==="French" && inp.clb1 && inp.clb1.length && Math.min.apply(null,inp.clb1)>=7) || (inp.hasSecond && inp.clb2 && inp.clb2.length && Math.min.apply(null,inp.clb2)>=7);
