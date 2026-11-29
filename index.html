@@ -1969,12 +1969,16 @@
         selectedNoc={code:e[0], title:e[1], teer:teer, level:e[2]};
         $("nocSearch").value=e[1];
         $("nocResults").classList.add("hidden");
-        /* auto-set the Labour Market Integration tier fields */
+        /* auto-set the Labour Market Integration tier fields. The work
+           tier is safe to pre-fill: compute() only counts it when the user
+           actually has Canadian work. The job offer is NOT pre-filled —
+           counting offer points for someone who merely picked their
+           occupation inflated scores (419 -> 489 in live testing). */
         setRadio("hwWork", NOC_WORK_PTS[e[2]]);
-        setRadio("jobOffer", NOC_OFFER_PTS[e[2]]);
+        setRadio("jobOffer", 0);
         var skilled=teer<=3;
         var tierHtml = e[2]>0
-          ? '<p><b>On IRCC’s high-wage list</b> — level: '+NOC_LEVEL_TXT[e[2]]+'. That means a <b>'+NOC_WORK_PTS[e[2]]+'-point</b> bonus for 12+ months of Canadian work in it, or <b>'+NOC_OFFER_PTS[e[2]]+' points</b> for a job offer (whichever is worth more). We’ve set the two high-wage answers below to match — change them if they don’t fit your situation.</p>'
+          ? '<p><b>On IRCC’s high-wage list</b> — level: '+NOC_LEVEL_TXT[e[2]]+'. That means a <b>'+NOC_WORK_PTS[e[2]]+'-point</b> bonus for 12+ months of Canadian work in it, or <b>'+NOC_OFFER_PTS[e[2]]+' points</b> for a job offer (whichever is worth more). We’ve set the Canadian-work answer below to match, and the job-offer answer to “No offer” — if you have a job offer in this occupation, change that answer below and the points are added.</p>'
           : '<p><b>Not on IRCC’s 186 high-wage occupations list</b>, so Canadian work or a job offer in it earns no high-wage points. We’ve set the two high-wage answers below to “No”.</p>';
         var dutiesHtml = e[4]
           ? '<p class="duties"><b>Main duties (summary):</b> '+e[4]+'</p>'
@@ -2248,6 +2252,7 @@
       var GROUP_TITLES={core:"A · Core / human capital factors", spouse:"B · Spouse / partner factors", trans:"C · Skill transferability (capped at 100)", add:"D · Additional points (capped at 600)"};
       function render(res, inp){
         $("scoreTotal").textContent=res.total;
+        var rsEl=$("reportScore"); if(rsEl) rsEl.textContent=res.total;
         $("bdTotal").textContent=res.total;
         $("lgCore").textContent=res.core; $("lgSpouse").textContent=res.spouse;
         $("lgTrans").textContent=res.trans; $("lgAdd").textContent=res.add;
