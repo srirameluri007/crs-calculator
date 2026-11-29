@@ -458,7 +458,7 @@
           </div>
           <div>
             <h1>CRS Calculator — <span class="accent">Canada PR Score &amp; Chances</span></h1>
-            <p class="lede">Work out your Express Entry Comprehensive Ranking System score the same way IRCC does — every point explained in plain language — then see honestly how your score stacks up against the latest invitation rounds.</p>
+            <p class="lede">Work out your Express Entry Comprehensive Ranking System score the same way IRCC does, then see honestly how your score stacks up against the latest invitation rounds — and exactly what to do next.</p>
           </div>
         </div>
         <div class="chips">
@@ -473,24 +473,25 @@
             <div class="pcard-price">FREE</div>
             <ul>
               <li>Your CRS score on the new Nov 2026 rules</li>
-              <li>Every point explained, line by line</li>
+              <li>Latest draw cut-offs, updated daily</li>
               <li>Instant, on this page — no signup</li>
             </ul>
             <a class="pcard-btn ghost" href="#crsForm">Start free ↓</a>
           </div>
           <div class="pcard featured">
             <div class="pcard-tag">FULL REPORT</div>
-            <div class="pcard-price">$1.99 <small>one-time</small></div>
+            <div class="pcard-price"><span class="rp-price">$4.99</span> <small>one-time</small></div>
             <ul>
               <li>Everything in Free, <b>plus</b>:</li>
-              <li>Your chances in every pathway + your gap to each cut-off</li>
-              <li>Personal plan to gain points + the 3-page PDF</li>
+              <li>Your full point-by-point breakdown, unlocked</li>
+              <li>Chances &amp; possibilities in every pathway + personal plan</li>
+              <li>The designed 5-page PDF report</li>
             </ul>
             <a class="pcard-btn gold" href="#premium">See the full report ↓</a>
           </div>
           <div class="pcard dark">
             <div class="pcard-tag">DONE WITH YOU</div>
-            <div class="pcard-price">$9.99 <small>one-time</small></div>
+            <div class="pcard-price"><span class="dfy-price">$9.99</span> <small>one-time</small></div>
             <ul>
               <li>Not sure how to use the calculator?</li>
               <li>We go through the questions with you on WhatsApp</li>
@@ -501,10 +502,10 @@
         </div>
         <div class="howit" aria-label="How it works">
           <div class="hstep"><span class="hnum">1</span><div><b>Answer 6 short steps</b><span>Age, education, language, work — about 2 minutes.</span></div></div>
-          <div class="hstep"><span class="hnum">2</span><div><b>See your score — FREE</b><span>Your total plus every point explained, line by line. No card, no signup.</span></div></div>
-          <div class="hstep"><span class="hnum">3</span><div><b>Want the plan? $1.99</b><span>Chances in every pathway, every way to gain points, and a 3-page PDF. One-time payment.</span></div></div>
+          <div class="hstep"><span class="hnum">2</span><div><b>See your score — FREE</b><span>Your total on the new Nov 2026 rules, instantly. No card, no signup.</span></div></div>
+          <div class="hstep"><span class="hnum">3</span><div><b>Want the breakdown &amp; plan? <span class="rp-price">$4.99</span></b><span>Full point-by-point breakdown, chances &amp; possibilities in every pathway, every way to gain points, and a 5-page PDF. One-time payment.</span></div></div>
         </div>
-        <p class="help-line">Not sure how to use the calculator? <a href="https://wa.me/12265774101?text=Hi%2C%20I%27d%20like%20my%20personal%20CRS%20score%20calculated%20(%249.99).%20Please%20help%20me%20get%20started." target="_blank" rel="noopener">WhatsApp us</a> — we’ll calculate your personal score with you for $9.99.</p>
+        <p class="help-line">Not sure how to use the calculator? <a href="https://wa.me/12265774101?text=Hi%2C%20I%27d%20like%20my%20personal%20CRS%20score%20calculated%20(%249.99).%20Please%20help%20me%20get%20started." target="_blank" rel="noopener">WhatsApp us</a> — we’ll calculate your personal score with you for <span class="dfy-price">$9.99</span>.</p>
       </header>
 
       <!-- ================= DRAW ALERTS SUBSCRIBE ================= -->
@@ -782,11 +783,18 @@
           <!-- ================= BREAKDOWN ================= -->
           <div class="section-head">
             <h2>Your score, point by point</h2>
-            <p>Every line below is one IRCC factor — what you earned, the maximum for that factor, and why. This updates live as you change any answer above.</p>
+            <p>Every line is one IRCC factor — what you earned, the maximum for that factor, and why. Your score above is free; the full breakdown is part of the Full Report and appears right here the moment you unlock it.</p>
           </div>
           <div class="card">
-            <div id="breakdown"></div>
-            <div class="bd-total"><span class="t">Estimated CRS total</span><span class="v" id="bdTotal">0</span></div>
+            <div id="breakdownLock" style="text-align:center;padding:18px 10px">
+              <p style="font-size:17px;margin:0 0 6px"><b>🔒 Your point-by-point breakdown is in the Full Report</b></p>
+              <p class="muted" style="margin:0 0 12px">Unlock it to see every point you earned and why — here on this page and in your 5-page PDF, together with your chances &amp; possibilities in every PR pathway and your personal plan to gain points.</p>
+              <a class="cta-secondary" href="#premium" style="text-decoration:none">Unlock my breakdown · <span class="rp-price">$4.99</span></a>
+            </div>
+            <div id="breakdownBody" class="hidden">
+              <div id="breakdown"></div>
+              <div class="bd-total"><span class="t">Estimated CRS total</span><span class="v" id="bdTotal">0</span></div>
+            </div>
           </div>
         </div>
 
@@ -841,31 +849,33 @@
         <h2 id="h-premium">Your complete CRS score check — with the full chances report</h2>
         <div class="cols">
           <div>
-            <p style="margin:6px 0 0">Your <b>score and the full point-by-point breakdown are free</b> — tap the button and they appear on this page instantly. The <b>$1.99 full report</b> adds the analysis that tells you what to do next:</p>
+            <p style="margin:6px 0 0">Your <b>score is free</b> — it appears instantly as you answer. The <b>Full Report (<span class="rp-price">$4.99</span>)</b> unlocks everything else, on this page and as a designed 5-page PDF:</p>
             <ul>
-              <li><b>Chances by pathway</b> — CEC, French-language, PNP and category-based rounds, with your gap to each recent cut-off</li>
+              <li><b>Your full point-by-point breakdown</b> — every factor, what you earned, the maximum, and the rule behind it</li>
+              <li><b>Chances &amp; possibilities by pathway</b> — CEC, French-language, PNP (including your +600 nomination scenario) and category-based rounds, with your gap to each recent cut-off</li>
               <li><b>Every way to gain points</b> — your personal plan, biggest gain first, with the new score each change would give you</li>
               <li><b>Document checklist</b> — ECA, language tests, work letters: what you’ll need to prove every point you claimed</li>
-              <li><b>The complete report as a PDF</b> — the full document to open, save and keep</li>
+              <li><b>The complete report as a 5-page PDF</b> — the full document to open, save and keep</li>
             </ul>
             <p class="fineprint">Prepared from the same IRCC grid this calculator uses (Nov 3, 2026). An estimate and planning document — not immigration advice and not a guarantee of an invitation.</p>
           </div>
           <div class="price-box">
             <div class="curr-toggle" role="group" aria-label="Choose currency">
               <button type="button" id="curCad" class="on">Canada · CAD</button>
+              <button type="button" id="curUsd">USA · USD</button>
               <button type="button" id="curInr">India · INR</button>
             </div>
-            <div class="price" id="priceVal">$1.99 <small>one-time</small></div>
-            <p class="fineprint" id="priceNote" style="margin-top:6px">Complete score check + report, for one profile. No subscription.</p>
+            <div class="price" id="priceVal">$4.99 <small>one-time · CAD</small></div>
+            <p class="fineprint" id="priceNote" style="margin-top:6px">Full breakdown, chances &amp; possibilities report + 5-page PDF, for one profile. No subscription.</p>
             <ol class="pay-steps">
-              <li><b>Step 1 — See your free breakdown</b> on this page (button below): your score and every point, line by line. It appears right here — nothing is emailed.</li>
-              <li><b>Step 2 — Want the analysis?</b> Pay $1.99 on Stripe. Stripe opens in a <b>new tab</b>; this tab keeps your answers and your breakdown.</li>
-              <li><b>Step 3 — Come back to this tab</b> and your <b>full report unlocks</b> below — chances analysis, every way to gain points, document checklist, and your PDF. Tap <b>“Open my PDF”</b> and, in the PDF tab, click the download icon at the top to save the file. If Stripe sends you back here after paying, the full report unlocks automatically.</li>
+              <li><b>Step 1 — Your score is free.</b> Answer the questions above and your CRS score appears instantly — no card, no signup.</li>
+              <li><b>Step 2 — Unlock the Full Report.</b> Pay <span class="rp-price">$4.99</span> on Stripe. Stripe opens in a <b>new tab</b>; this tab keeps your answers safe.</li>
+              <li><b>Step 3 — Come back to this tab</b> and <b>everything unlocks</b>: your full point-by-point breakdown, chances &amp; possibilities in every pathway, your personal points plan, document checklist, and your 5-page PDF. Tap <b>“Open my PDF”</b> and, in the PDF tab, click the download icon at the top to save the file. If Stripe sends you back here after paying, the report unlocks automatically.</li>
             </ol>
-            <button type="button" class="cta" id="generateReportBtn" style="border:none;cursor:pointer;width:100%;font:inherit">Step 1 · Show my free breakdown ↓</button>
-            <p class="fineprint">Free: your score and the complete point-by-point breakdown, generated instantly on this page from the answers you entered above. No waiting, no email needed. The analysis, points plan and PDF are in the $1.99 full report.</p>
-            <a class="cta-secondary" id="reportCta" href="https://buy.stripe.com/5kQ8wIffP4XY1prdjr3sI00" target="_blank" rel="noopener">Step 2 · Unlock the full report · $1.99 via Stripe</a>
-            <p class="fineprint">One-time payment, no subscription. Pay securely with Stripe. Paying does not take you away from your breakdown — Stripe opens in a new tab and this page stays exactly as you left it.</p>
+            <button type="button" class="cta" id="generateReportBtn" style="border:none;cursor:pointer;width:100%;font:inherit">See what the Full Report unlocks ↓</button>
+            <p class="fineprint">Free: your CRS score, generated instantly on this page from the answers you entered above. The breakdown, chances &amp; possibilities analysis, points plan, checklist and the 5-page PDF are in the Full Report.</p>
+            <a class="cta-secondary" id="reportCta" href="https://buy.stripe.com/3cI00cc3DfCC3xzfrz3sI01" target="_blank" rel="noopener">Unlock the Full Report · <span class="rp-price">$4.99</span> via Stripe</a>
+            <p class="fineprint">One-time payment, no subscription. Pay securely with Stripe. Stripe opens in a new tab and this page stays exactly as you left it — come back here after paying and everything unlocks.</p>
             <p class="fineprint hidden" id="payNotice" style="color:var(--green);font-weight:700">Stripe is open in a new tab. After paying, return to this tab — your full report unlocks in the report section below, with “Open my PDF” ready. In the PDF tab, click the download icon at the top to save the file to your device.</p>
             <p class="fineprint">After paying, Stripe brings you back to this page automatically and your full report unlocks — your answers are restored for you, nothing to re-enter.</p>
           </div>
@@ -873,21 +883,22 @@
         <div class="vs-wrap">
           <h3 class="vs-h">Free vs the full report — exactly what you get</h3>
           <table class="vs-table">
-            <thead><tr><th></th><th class="c">FREE</th><th class="c full">FULL REPORT · $1.99</th></tr></thead>
+            <thead><tr><th></th><th class="c">FREE</th><th class="c full">FULL REPORT · <span class="rp-price">$4.99</span></th></tr></thead>
             <tbody>
               <tr><td>Your CRS score on the new Nov 2026 rules</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-              <tr><td>Full point-by-point breakdown — every point explained</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+              <tr><td>Full point-by-point breakdown — every point explained</td><td class="c no">—</td><td class="c yes">✓</td></tr>
               <tr><td>Latest Express Entry draw cut-offs</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
               <tr><td>Your chances in every pathway — and your gap to each cut-off</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+              <tr><td>Your PR possibilities — PNP +600 scenario, category rounds, French route, high-wage job offer</td><td class="c no">—</td><td class="c yes">✓</td></tr>
               <tr><td>Personal plan: every way to gain points, ranked, with your new score for each</td><td class="c no">—</td><td class="c yes">✓</td></tr>
               <tr><td>Document checklist for your profile</td><td class="c no">—</td><td class="c yes">✓</td></tr>
-              <tr><td>The complete report as a designed 3-page PDF — save it, keep it</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+              <tr><td>The complete report as a designed 5-page PDF — save it, keep it</td><td class="c no">—</td><td class="c yes">✓</td></tr>
             </tbody>
           </table>
         </div>
         <figure class="sample-fig">
-          <img src="sample-report.jpg" alt="Sample of the 3-page CRS full report: score and category breakdown, chances by pathway, personal points plan and document checklist" loading="lazy">
-          <figcaption><b>This is the real $1.99 report</b> — all 3 pages, generated from a test profile (score 380). Yours is built from your own answers, on this page, the moment you unlock it. Nothing is emailed and nothing is made up: every number comes from the answers you enter above.</figcaption>
+          <img src="sample-report.jpg" alt="Sample pages from the CRS full report: score and category breakdown, full point-by-point breakdown, chances by pathway, personal points plan and document checklist" loading="lazy">
+          <figcaption><b>Sample pages from the real Full Report</b> — generated from a test profile (score 380). Your 5-page report is built from your own answers, on this page, the moment you unlock it. Nothing is emailed and nothing is made up: every number comes from the answers you enter above.</figcaption>
         </figure>
       </section>
 
@@ -896,7 +907,7 @@
         <div class="dfy-in">
           <div>
             <h2 id="h-dfy">Not sure how to use the calculator? We’ll do it with you.</h2>
-            <p style="margin:8px 0 0">Message us on WhatsApp and we’ll go through the questions together, calculate your <b>personal CRS score</b> on the new Nov 2026 rules, and send you your <b>full report</b> — your chances in every pathway, your personal plan to gain points, and the 3-page PDF.</p>
+            <p style="margin:8px 0 0">Message us on WhatsApp and we’ll go through the questions together, calculate your <b>personal CRS score</b> on the new Nov 2026 rules, and send you your <b>full report</b> — your chances in every pathway, your personal plan to gain points, and the 5-page PDF.</p>
             <p class="fineprint" style="margin-top:10px">A score-calculation and report service using IRCC’s published grid — an estimate only, not immigration advice. One-time payment, no subscription.</p>
           </div>
           <div class="dfy-cta">
@@ -1800,6 +1811,23 @@
           <div class="report-score"><div class="rs"><span id="reportScore">0</span> <small>/ 1,270</small></div><p class="muted" style="margin:2px 0 0">Estimated CRS score</p></div>
         </div>
 
+        <div id="paywallBox" style="margin-top:24px;border:2px dashed #FBAF00;border-radius:14px;padding:18px">
+          <h3 style="margin-top:0">🔒 Full Report — breakdown, chances &amp; possibilities · <span class="rp-price">$4.99</span></h3>
+          <p>Your <b>score is free</b> — it is in the report header above. The Full Report unlocks the rest of this report:</p>
+          <ul>
+            <li><b>Your profile &amp; full verified breakdown</b> — every point, line by line, with the rule behind it</li>
+            <li><b>Chances analysis, by pathway</b> — CEC, French-language, PNP and category rounds, with your exact gap to each recent cut-off</li>
+            <li><b>Your PR possibilities</b> — the PNP +600 scenario, category rounds for your occupation, the French route, and a high-wage job offer</li>
+            <li><b>Every way to gain points</b> — your personal plan, biggest gain first, with the new score each change gives you</li>
+            <li><b>Document checklist</b> — what you’ll need to prove every point you claimed</li>
+            <li><b>Next steps, plus the NOC &amp; median-wage reference</b></li>
+            <li><b>The complete report as a 5-page PDF</b> — open it and save it to your device</li>
+          </ul>
+          <a class="cta-secondary" id="reportCta2" href="https://buy.stripe.com/3cI00cc3DfCC3xzfrz3sI01" target="_blank" rel="noopener" style="text-decoration:none">Unlock the Full Report · <span class="rp-price">$4.99</span> via Stripe</a>
+          <p class="fineprint">One-time payment, no subscription. Stripe opens in a new tab; after paying, Stripe brings you back to this page and the full report unlocks automatically — your answers are restored for you.</p>
+        </div>
+
+        <div id="paidSections" class="hidden">
         <h3>1 · Your profile, as scored</h3>
         <div class="r-profile" id="reportProfile"></div>
 
@@ -1807,24 +1835,11 @@
         <p class="muted">Each line is one IRCC factor: what you earned, the maximum for that factor, and the rule behind it.</p>
         <div id="reportBreakdown"></div>
 
-        <div id="paywallBox" style="margin-top:24px;border:2px dashed #FBAF00;border-radius:14px;padding:18px">
-          <h3 style="margin-top:0">🔒 Full report — analysis &amp; every way to gain points · $1.99</h3>
-          <p>Your score and the full breakdown above are <b>free</b>. The full report adds the parts that tell you what to do next:</p>
-          <ul>
-            <li><b>Chances analysis, by pathway</b> — CEC, French-language, PNP and category rounds, with your exact gap to each recent cut-off</li>
-            <li><b>Every way to gain points</b> — your personal plan, biggest gain first, with the new score each change gives you</li>
-            <li><b>Document checklist</b> — what you’ll need to prove every point you claimed</li>
-            <li><b>Next steps, plus the NOC &amp; median-wage reference</b></li>
-            <li><b>The complete report as a PDF</b> — open it and save it to your device</li>
-          </ul>
-          <a class="cta-secondary" id="reportCta2" href="https://buy.stripe.com/5kQ8wIffP4XY1prdjr3sI00" target="_blank" rel="noopener" style="text-decoration:none">Unlock the full report · $1.99 via Stripe</a>
-          <p class="fineprint">One-time payment, no subscription. Stripe opens in a new tab; after paying, Stripe brings you back to this page and the full report unlocks automatically — your answers are restored for you.</p>
-        </div>
-
-        <div id="paidSections" class="hidden">
         <h3>3 · Your chances, by pathway</h3>
         <div id="reportVerdict"></div>
         <div id="reportChances"></div>
+        <h3>Your PR possibilities — every route from here</h3>
+        <div id="reportPoss"></div>
 
         <h3>4 · Your personal plan to raise this score</h3>
         <p class="muted">The changes that would add the most points to <i>your</i> profile, biggest first — with the score each one would give you.</p>
@@ -2305,8 +2320,9 @@
 
       /* ============ FULL REPORT GENERATOR ============ */
       var reportGenerated=false, lastReportInp=null, lastReportRes=null;
-      /* Paywall state: the score + full breakdown (report sections 1–2) are
-         free. The analysis sections (3–7), the PDF and the copy button live
+      /* Paywall state: only the score is free. The breakdown (report
+         sections 1–2), the analysis sections (3–7), the PDF and the copy
+         button live
          in #paidSections and are shown only when reportUnlocked is true.
          reportUnlocked is set ONLY by a genuine Stripe return: the ?paid=1
          address Stripe redirects to after a completed payment, plus a
@@ -2319,8 +2335,9 @@
       var reportUnlocked=false;
       function applyGate(){
         var p=$("paidSections"), w=$("paywallBox");
-        if(reportUnlocked){ if(p) p.classList.remove("hidden"); if(w) w.classList.add("hidden"); }
-        else { if(p) p.classList.add("hidden"); if(w) w.classList.remove("hidden"); }
+        var bb=$("breakdownBody"), bl=$("breakdownLock");
+        if(reportUnlocked){ if(p) p.classList.remove("hidden"); if(w) w.classList.add("hidden"); if(bb) bb.classList.remove("hidden"); if(bl) bl.classList.add("hidden"); }
+        else { if(p) p.classList.add("hidden"); if(w) w.classList.remove("hidden"); if(bb) bb.classList.add("hidden"); if(bl) bl.classList.remove("hidden"); }
       }
       function canWorkLabel(y){ return y===0?"None":y>=5?"5 years or more":y+" year"+(y>1?"s":""); }
       function buildChecklist(inp){
@@ -2391,6 +2408,18 @@
         });
         ch+="</tbody></table><p class='muted'>Cut-offs are from IRCC rounds held under the previous points grid (before Nov 3, 2026) and are a guide, not a promise. There is no fixed passing score.</p>";
         $("reportChances").innerHTML=ch;
+        /* possibilities — every PR route from this profile, in plain words */
+        var poss=[];
+        if(inp.pnp){ poss.push(["Provincial nomination — already in your score","Your +600 nomination points are included in the score above. PNP rounds invite nominated candidates — the most recent PNP round cut off at 673 (Nov 23, 2026)."]); }
+        else { poss.push(["Provincial nomination (PNP) — your biggest single jump","A nomination adds +600 points, taking you from "+res.total+" to "+(res.total+600)+" — above every recent PNP cut-off. Each province scores differently: check your provincial points free in the PNP calculators on this page, and each province’s $1.99 guide shows its nomination steps and employer requirements."]); }
+        if(inp.noc && inp.noc.teer<=3){ poss.push(["Category-based rounds for your occupation","IRCC runs rounds for specific occupation groups (healthcare, STEM, trades, transport, agriculture & agri-food). Your occupation — "+inp.noc.title+" (NOC "+inp.noc.code+") — watch the draws table above: when your group is drawn, cut-offs have run far below general rounds."]); }
+        else { poss.push(["Category-based rounds","IRCC runs rounds for specific occupation groups (healthcare, STEM, trades, transport, agriculture & agri-food) with cut-offs far below general rounds. Select your occupation in the finder above so this report can match you precisely."]); }
+        var frOk=(lang1Name==="French" && inp.clb1 && inp.clb1.length && Math.min.apply(null,inp.clb1)>=7) || (inp.hasSecond && inp.clb2 && inp.clb2.length && Math.min.apply(null,inp.clb2)>=7);
+        if(frOk){ poss.push(["French-language rounds — you qualify","French-language rounds have the lowest cut-offs of any round type (401–435 recently; 401 on Nov 25, 2026). Your French already puts you in this pool — one of your strongest routes."]); }
+        else { poss.push(["French-language rounds — the lowest cut-offs","French rounds cut off at 401–435 recently — far below CEC. Reaching NCLC 7 in French also adds up to 50 bonus points. It takes study, but it is the biggest structural lever open to almost anyone."]); }
+        if(inp.noc && inp.noc.level>0){ poss.push(["High-wage job offer — no LMIA needed","Your occupation is on IRCC’s high-wage list ("+NOC_LEVEL_TXT[inp.noc.level]+"). Under the Nov 3, 2026 rules a qualifying job offer adds +"+NOC_OFFER_PTS[inp.noc.level]+" points — you receive whichever is higher, your Canadian-work bonus or the offer points, not both."]); }
+        else if(inp.noc){ poss.push(["Job offers under the new rules","Since Nov 3, 2026, job-offer points (50–100) exist only for occupations on IRCC’s high-wage list — yours is not listed, so an offer would not add CRS points. Your language and Canadian-work levers matter more."]); }
+        $("reportPoss").innerHTML=poss.map(function(x){ return '<div class="plan-item"><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span></div>'; }).join("");
         /* plan */
         var opts=boostOptions(inp,res);
         if(opts.length){
@@ -2475,14 +2504,16 @@
         if(cur) lines.push(cur);
         return lines.length?lines:[""];
       }
-      /* ============ DESIGNED 3-PAGE PDF ============
-         A designed, colour report with bar charts, exactly 3 pages:
+      /* ============ DESIGNED 5-PAGE PDF ============
+         A designed, colour report with bar charts, exactly 5 pages:
            Page 1 - cover summary: big score, score bar, verdict, where
                     your points come from (category bars), your profile.
            Page 2 - the full verified breakdown: every factor, its points
                     and a bar against its maximum, plus the rule behind it.
-           Page 3 - chances by pathway (gap bars vs each cut-off), your
-                    personal points plan, document checklist, next steps.
+           Page 3 - chances by pathway (gap bars vs each cut-off) and
+                    your PR possibilities: every route from here.
+           Page 4 - your personal points plan and document checklist.
+           Page 5 - next steps, the NOC & median-wage reference, disclaimer.
          Built as raw PDF content streams (filled rectangles + text) with
          Helvetica / Helvetica-Bold; all text is ASCII-normalised first. */
       var PDF_COL={
@@ -2651,28 +2682,50 @@
         });
         p3.text(M,y3,"Cut-offs are from IRCC rounds held under the previous points grid (before Nov 3, 2026) - a guide, not a promise. There is no fixed passing score.",8,false,PDF_COL.grey);
         y3+=18;
-        y3=p3.secTitle(y3,"Your personal plan to raise this score");
+        y3=p3.secTitle(y3,"Your PR possibilities - every route from here");
+        var possPdf=[];
+        if(inp.pnp){ possPdf.push(["Provincial nomination - already in your score","Your +600 nomination points are included in the score above. PNP rounds invite nominated candidates - the most recent PNP round cut off at 673."]); }
+        else { possPdf.push(["Provincial nomination (PNP) - worth +600 points","A nomination takes you from "+res.total+" to "+(res.total+600)+", above every recent PNP cut-off. Each province scores differently - check your provincial points free in the PNP calculators at crs.velvook.com."]); }
+        if(inp.noc && inp.noc.teer<=3){ possPdf.push(["Category rounds for your occupation","Your occupation ("+inp.noc.title+", NOC "+inp.noc.code+") sits in the skilled groups IRCC draws by category - healthcare, STEM, trades, transport, agriculture. When your group is drawn, cut-offs run far below general rounds."]); }
+        else { possPdf.push(["Category-based rounds","IRCC draws specific occupation groups (healthcare, STEM, trades, transport, agriculture) at cut-offs far below general rounds."]); }
+        var frQualPdf = (lang1Name==="French" && inp.clb1 && inp.clb1.length && Math.min.apply(null,inp.clb1)>=7) || (inp.hasSecond && inp.clb2 && inp.clb2.length && Math.min.apply(null,inp.clb2)>=7);
+        if(frQualPdf){ possPdf.push(["French-language rounds - you qualify","French rounds have the lowest cut-offs of any round type (401-435 recently; 401 on Nov 25, 2026). Your French already puts you in this pool - one of your strongest routes."]); }
+        else { possPdf.push(["French-language rounds - the lowest cut-offs","French rounds cut off at 401-435 recently - far below CEC. Reaching NCLC 7 in French also adds up to 50 bonus points, the biggest structural lever open to almost anyone."]); }
+        if(inp.noc && inp.noc.level>0){ possPdf.push(["High-wage job offer - no LMIA needed","Your occupation is on IRCC's high-wage list ("+NOC_LEVEL_TXT[inp.noc.level]+"). A qualifying job offer adds +"+NOC_OFFER_PTS[inp.noc.level]+" points under the Nov 3, 2026 rules - you receive whichever is higher, the Canadian-work bonus or the offer points, not both."]); }
+        else if(inp.noc){ possPdf.push(["Job offers under the new rules","Since Nov 3, 2026, job-offer points (50-100) exist only for occupations on IRCC's high-wage list - yours is not listed, so an offer adds no CRS points. Your language and Canadian-work levers matter more."]); }
+        possPdf.forEach(function(x){
+          p3.text(M,y3,wrapMax(x[0], W, 10, true, 1)[0],10,true,PDF_COL.navy);
+          y3+=13;
+          wrapMax(x[1], W, 8.5, false, 3).forEach(function(ln){ p3.text(M,y3,ln,8.5,false,PDF_COL.ink); y3+=11; });
+          y3+=7;
+        });
+
+        /* ---------- PAGE 4 : PLAN + CHECKLIST ---------- */
+        var p4=makePage(), y4=44;
+        y4=p4.secTitle(y4,"Your personal plan to raise this score");
         var opts=boostOptions(inp,res);
         if(opts.length){
           opts.slice(0,5).forEach(function(o,i){
-            p3.text(M,y3,"+"+o.delta,13,true,PDF_COL.gold);
-            p3.text(M+52,y3+1,wrapMax("Step "+(i+1)+": "+o.label, 330, 10, true, 1)[0],10,true,PDF_COL.ink);
-            p3.textR(pageW-M,y3+1,"New score "+o.total,9.5,true,PDF_COL.navy);
-            p3.text(M+52,y3+15,wrapMax(o.sub, W-52, 8.5, false, 1)[0],8.5,false,PDF_COL.grey);
-            y3+=30;
+            p4.text(M,y4,"+"+o.delta,13,true,PDF_COL.gold);
+            p4.text(M+52,y4+1,wrapMax("Step "+(i+1)+": "+o.label, 330, 10, true, 1)[0],10,true,PDF_COL.ink);
+            p4.textR(pageW-M,y4+1,"New score "+o.total,9.5,true,PDF_COL.navy);
+            p4.text(M+52,y4+15,wrapMax(o.sub, W-52, 8.5, false, 1)[0],8.5,false,PDF_COL.grey);
+            y4+=30;
           });
-        } else { p3.text(M,y3,"Your profile is already at or near the practical maximum for the main levers. A provincial nomination (+600) is the only large item left.",9.5,false,PDF_COL.ink); y3+=18; }
-        y3+=4;
-        y3=p3.secTitle(y3,"Document checklist");
+        } else { p4.text(M,y4,"Your profile is already at or near the practical maximum for the main levers. A provincial nomination (+600) is the only large item left.",9.5,false,PDF_COL.ink); y4+=18; }
+        y4+=4;
+        y4=p4.secTitle(y4,"Document checklist");
         buildChecklist(inp).slice(0,8).forEach(function(it){
-          p3.rect(M,y3+3,7,7,PDF_COL.green);
-          p3.text(M+14,y3,wrapMax(it.t, W-14, 9.5, true, 1)[0],9.5,true,PDF_COL.ink);
+          p4.rect(M,y4+3,7,7,PDF_COL.green);
+          p4.text(M+14,y4,wrapMax(it.t, W-14, 9.5, true, 1)[0],9.5,true,PDF_COL.ink);
           var dLines=wrapMax(it.d, W-14, 8.5, false, 2);
-          dLines.forEach(function(ln,di){ p3.text(M+14,y3+12+di*11,ln,8.5,false,PDF_COL.grey); });
-          y3+=12+dLines.length*11+2;
+          dLines.forEach(function(ln,di){ p4.text(M+14,y4+12+di*11,ln,8.5,false,PDF_COL.grey); });
+          y4+=12+dLines.length*11+2;
         });
-        y3+=2;
-        y3=p3.secTitle(y3,"Your next steps");
+
+        /* ---------- PAGE 5 : NEXT STEPS + REFERENCE ---------- */
+        var p5=makePage(), y5=44;
+        y5=p5.secTitle(y5,"Your next steps");
         var top=opts.length?opts[0]:null;
         var steps=[
           "1. Book / re-take your language test first - the highest-value lever for most profiles"+(top?(", and your biggest single gain above is "+top.label.toLowerCase()+" (+"+top.delta+" pts)"):"")+".",
@@ -2681,15 +2734,19 @@
           "4. Create your Express Entry profile once documents are in hand, and re-check your score in the official IRCC tool.",
           "5. Watch category rounds - French-language and occupation rounds have cut off far below general / CEC rounds in 2026."
         ];
-        steps.forEach(function(s){ wrapMax(s, W, 9, false, 2).forEach(function(ln){ p3.text(M,y3,ln,9,false,PDF_COL.ink); y3+=11.5; }); y3+=2; });
-        y3+=6;
-        var dLinesAll=wrapPt("Disclaimer: This report is an estimate generated from the answers you entered and IRCC's published CRS criteria as of November 3, 2026. It is not immigration advice and not a guarantee of an invitation. Your official score is calculated inside your Express Entry profile - confirm important decisions with IRCC or a licensed Canadian immigration consultant (RCIC).", W, 8, false);
-        var dSize=8, dLh=10.5;
-        if(y3+dLinesAll.length*dLh > pageH-48){ dSize=7.5; dLh=9.5; dLinesAll=wrapPt("Disclaimer: This report is an estimate generated from the answers you entered and IRCC's published CRS criteria as of November 3, 2026. It is not immigration advice and not a guarantee of an invitation. Your official score is calculated inside your Express Entry profile - confirm important decisions with IRCC or a licensed Canadian immigration consultant (RCIC).", W, 7.5, false); }
-        dLinesAll.forEach(function(ln){ p3.text(M,y3,ln,dSize,false,PDF_COL.grey); y3+=dLh; });
+        steps.forEach(function(s){ wrapMax(s, W, 9, false, 2).forEach(function(ln){ p5.text(M,y5,ln,9,false,PDF_COL.ink); y5+=11.5; }); y5+=2; });
+        y5+=6;
+        y5=p5.secTitle(y5,"NOC codes & the median wage - quick reference");
+        var nocRef=[
+          "Your NOC code is the 5-digit code the National Occupational Classification assigns to your occupation. The second digit is its TEER level (0-5): only TEER 0-3 work counts as skilled and earns CRS work points, category-based draws invite specific NOC codes, and your employer reference letters must match the main duties listed under your code.",
+          "The median wage is the middle hourly pay Job Bank publishes for your NOC code - it is not your salary. Under the Nov 3, 2026 rules, IRCC compares your occupation's Canada-wide median with the national median across all occupations: at least 1.3x earns a 20-point Canadian-work bonus or 50 job-offer points, 1.5x earns 40 / 70, and 2x earns 70 / 100."
+        ];
+        nocRef.forEach(function(t){ wrapPt(t, W, 9, false).forEach(function(ln){ p5.text(M,y5,ln,9,false,PDF_COL.ink); y5+=12; }); y5+=6; });
+        y5+=4;
+        wrapPt("Disclaimer: This report is an estimate generated from the answers you entered and IRCC's published CRS criteria as of November 3, 2026. It is not immigration advice and not a guarantee of an invitation. Your official score is calculated inside your Express Entry profile - confirm important decisions with IRCC or a licensed Canadian immigration consultant (RCIC).", W, 8, false).forEach(function(ln){ p5.text(M,y5,ln,8,false,PDF_COL.grey); y5+=10.5; });
 
         /* ---------- ASSEMBLE ---------- */
-        var pages=[p1,p2,p3];
+        var pages=[p1,p2,p3,p4,p5];
         pages.forEach(function(pg,i){ footer(pg, i+1, pages.length); });
         var objs=[];
         objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
@@ -2849,7 +2906,7 @@
         recalc();
       });
       /* full report buttons */
-      $("generateReportBtn").addEventListener("click", function(){ snapshotInputs(); buildReport(); });
+      $("generateReportBtn").addEventListener("click", function(){ snapshotInputs(); buildReport(); var t=$("paywallBox"); if(!t || t.classList.contains("hidden")) t=$("paidSections"); if(t) t.scrollIntoView({behavior:"smooth", block:"center"}); });
       /* Paying: generate the breakdown FIRST, in this tab, and keep a session
          snapshot — so the visitor always has their report, whichever tab
          Stripe sends them back to. The link itself still opens Stripe.
@@ -2899,17 +2956,37 @@
           navigator.clipboard.writeText(txt).then(done, function(){ $("reportStatus").textContent="Copy was blocked by the browser — use “Open my PDF” instead."; });
         } else { $("reportStatus").textContent="Copy is not available here — use “Open my PDF” instead."; }
       });
-      /* currency toggle */
-      $("curCad").addEventListener("click",function(){
-        $("curCad").classList.add("on"); $("curInr").classList.remove("on");
-        $("priceVal").innerHTML="$1.99 <small>one-time · CAD</small>";
-        $("priceNote").textContent="Complete score check + report, for one profile. No subscription.";
-      });
-      $("curInr").addEventListener("click",function(){
-        $("curInr").classList.add("on"); $("curCad").classList.remove("on");
-        $("priceVal").innerHTML="₹199 <small>one-time · INR</small>";
-        $("priceNote").textContent="Same complete score check + report, priced for applicants in India. Checkout is via Stripe at $1.99 CAD — your card converts to about ₹199. No subscription.";
-      });
+      /* Currency: prices are displayed in the visitor's currency,
+         auto-detected from their timezone (USA -> USD, India -> INR,
+         Canada and everywhere else -> CAD) and switchable by hand with
+         the toggle. Checkout itself is a single Stripe link charged in
+         CAD; the note under the price says so plainly, exactly as the
+         INR note always has. */
+      var PRICE_CUR={
+        CAD:{disp:"$4.99", small:"one-time · CAD", note:"Full breakdown, chances & possibilities report + 5-page PDF, for one profile. No subscription.", dfy:"$9.99"},
+        USD:{disp:"$3.99", small:"one-time · USD", note:"Full breakdown, chances & possibilities report + 5-page PDF, for one profile. Checkout is via Stripe at $4.99 CAD — your card converts to about $3.99 USD. No subscription.", dfy:"$7.49"},
+        INR:{disp:"₹299", small:"one-time · INR", note:"Same full report, priced for applicants in India. Checkout is via Stripe at $4.99 CAD — your card converts to about ₹299. No subscription.", dfy:"₹599"}
+      };
+      function setCurrency(c){
+        var P=PRICE_CUR[c]; if(!P) P=PRICE_CUR.CAD;
+        $("curCad").classList.toggle("on", c==="CAD");
+        $("curUsd").classList.toggle("on", c==="USD");
+        $("curInr").classList.toggle("on", c==="INR");
+        $("priceVal").innerHTML=P.disp+" <small>"+P.small+"</small>";
+        $("priceNote").textContent=P.note;
+        Array.prototype.forEach.call(document.querySelectorAll(".rp-price"),function(el){ el.textContent=P.disp; });
+        Array.prototype.forEach.call(document.querySelectorAll(".dfy-price"),function(el){ el.textContent=P.dfy; });
+      }
+      $("curCad").addEventListener("click",function(){ setCurrency("CAD"); });
+      $("curUsd").addEventListener("click",function(){ setCurrency("USD"); });
+      $("curInr").addEventListener("click",function(){ setCurrency("INR"); });
+      (function(){
+        var tz=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
+        var US_TZ=["America/New_York","America/Detroit","America/Chicago","America/Denver","America/Phoenix","America/Los_Angeles","America/Anchorage","America/Juneau","America/Sitka","America/Metlakatla","America/Yakutat","America/Nome","Pacific/Honolulu","America/Boise","America/Menominee","America/Puerto_Rico","America/St_Thomas","America/Indiana/Indianapolis","America/Indiana/Knox","America/Indiana/Marengo","America/Indiana/Petersburg","America/Indiana/Tell_City","America/Indiana/Vevay","America/Indiana/Vincennes","America/Indiana/Winamac","America/Kentucky/Louisville","America/Kentucky/Monticello","America/North_Dakota/Beulah","America/North_Dakota/Center","America/North_Dakota/New_Salem"];
+        if(tz==="Asia/Kolkata"||tz==="Asia/Calcutta") setCurrency("INR");
+        else if(US_TZ.indexOf(tz)>=0) setCurrency("USD");
+        else setCurrency("CAD");
+      })();
       recalc();
       /* Returning from Stripe after payment. The full report unlocks and
          the "Payment received — thank you" banner shows ONLY when BOTH
