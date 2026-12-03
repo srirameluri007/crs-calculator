@@ -1139,6 +1139,9 @@
   .pnp-guide ul{margin:8px 0 8px 18px;padding:0}
   .pnp-guide li{margin:4px 0}
   .pg-pay{display:inline-block;background:#230251;color:#fbaf00;font-weight:900;padding:12px 20px;border-radius:10px;text-decoration:none;margin-top:8px}
+  .pnp-guide:has(.pg-lock:not(.hidden)){border:2px solid #fbaf00;background:linear-gradient(180deg,#FFF9E8,#FFF2CF);animation:lockPulse 1.6s ease-out infinite}
+  .pg-pay{animation:btnFlash 1.1s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.pnp-guide:has(.pg-lock:not(.hidden)),.pg-pay{animation:none}}
   .pg-fine{font-size:13px;color:var(--muted);margin:10px 0 0}
   .pg-banner{background:#e6f4dc;border:1px solid #2f7d1e;border-radius:11px;padding:12px 14px;margin:0}
   .pg-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
