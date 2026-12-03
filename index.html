@@ -514,6 +514,31 @@
       .news-sep{color:#c77400}
       @keyframes newsTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
       @media (prefers-reduced-motion: reduce){.news-track{animation:none}}
+      .rcic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:14px}
+      .rcic-card{border:1px solid #e4ddf5;border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}
+      .rcic-card h3{margin:0;font-size:17px;color:#22103f}
+      .rcic-who{margin:0;font-size:14.5px}
+      .rcic-badge{display:inline-block;background:#efe9fd;color:#230251;border-radius:20px;padding:1px 9px;font-size:12.5px;font-weight:800}
+      .rcic-meta,.rcic-contact{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+      .rcic-contact a{color:#230251;font-weight:700;text-decoration:none}
+      .rcic-btn{margin-top:auto;display:block;background:#230251;color:#fbaf00;font-weight:800;text-align:center;padding:10px 12px;border-radius:10px;text-decoration:none}
+      .rcic-btn:hover{background:#2e0a5e}
+      #mascot{position:fixed;bottom:16px;left:-160px;width:96px;z-index:60;pointer-events:none;transition:left 2.4s linear}
+      #mascot .bubble{position:absolute;bottom:118px;left:38px;width:250px;background:#fff;border:2px solid #230251;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(35,2,81,.25);opacity:0;transform:scale(.7);transform-origin:bottom left;transition:opacity .35s,transform .35s;pointer-events:auto}
+      #mascot.show-bubble .bubble{opacity:1;transform:scale(1)}
+      #mascot .bubble p{margin:0 0 9px;font-size:14.5px;line-height:1.45;color:#22103f}
+      #mascot .bubble .go{display:inline-block;background:#230251;color:#fbaf00;font-weight:800;border:none;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:14px}
+      #mascot .bubble .x{position:absolute;top:5px;right:9px;background:none;border:none;font-size:16px;cursor:pointer;color:#8a7fa8}
+      #mascot .leg{transform-box:fill-box;transform-origin:50% 0%}
+      #mascot.running .leg-l{animation:legSwing .34s ease-in-out infinite alternate}
+      #mascot.running .leg-r{animation:legSwing .34s ease-in-out infinite alternate-reverse}
+      #mascot.running .body-bob{animation:bob .34s ease-in-out infinite alternate}
+      #mascot .arm-wave{transform-box:fill-box;transform-origin:0% 0%}
+      #mascot.stopped .arm-wave{animation:wave .5s ease-in-out infinite alternate}
+      @keyframes legSwing{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+      @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+      @keyframes wave{from{transform:rotate(0deg)}to{transform:rotate(-28deg)}}
+      @media (max-width:640px){#mascot{transform:scale(.82);transform-origin:bottom left}}
     </style>
   </head>
   <body>
@@ -593,59 +618,10 @@
           <span class="chip">Latest draw: <b>Nov 26, 2026 · cut-off 547</b></span>
           <span class="chip">Latest round: <b>STEM occupations · Nov 26, 2026</b></span>
         </div>
-        <div class="price-strip" aria-label="Your three options">
-          <div class="pcard">
-            <div class="pcard-tag">DO IT YOURSELF</div>
-            <div class="pcard-price">FREE</div>
-            <ul>
-              <li>Your CRS score on the new Nov 2026 rules</li>
-              <li>Latest draw cut-offs, updated daily</li>
-              <li>Instant, on this page — no signup</li>
-            </ul>
-            <a class="pcard-btn ghost" href="#crsForm">Start free ↓</a>
-          </div>
-          <div class="pcard featured">
-            <div class="pcard-tag">FULL REPORT</div>
-            <div class="pcard-price"><span class="rp-price">$4.99</span> <small>one-time</small></div>
-            <ul>
-              <li>Everything in Free, <b>plus</b>:</li>
-              <li>Your full point-by-point breakdown, unlocked</li>
-              <li>Chances &amp; possibilities in every pathway + personal plan</li>
-              <li>The designed 5-page PDF report</li>
-            </ul>
-            <a class="pcard-btn gold" href="#premium">See the full report ↓</a>
-          </div>
-          <div class="pcard dark">
-            <div class="pcard-tag">DONE WITH YOU</div>
-            <div class="pcard-price"><span class="dfy-price">$9.99</span> <small>one-time</small></div>
-            <ul>
-              <li>Not sure how to use the calculator?</li>
-              <li>We go through the questions with you on WhatsApp</li>
-              <li>Your personal score + full report sent to you</li>
-            </ul>
-            <a class="pcard-btn wa" href="https://wa.me/12265774101?text=Hi%2C%20I%27d%20like%20my%20personal%20CRS%20score%20calculated%20(%249.99).%20Please%20help%20me%20get%20started." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          </div>
-        </div>
-        <p class="help-line">Not sure how to use the calculator? <a href="https://wa.me/12265774101?text=Hi%2C%20I%27d%20like%20my%20personal%20CRS%20score%20calculated%20(%249.99).%20Please%20help%20me%20get%20started." target="_blank" rel="noopener">WhatsApp us</a> — we’ll calculate your personal score with you for <span class="dfy-price">$9.99</span>.</p>
       </header>
 
       <!-- ================= DRAW ALERTS SUBSCRIBE ================= -->
-      <section class="subscribe" aria-labelledby="h-sub">
-        <div class="sub-in">
-          <div>
-            <h2 id="h-sub">Never miss a draw — free email alerts</h2>
-            <p style="margin:8px 0 0">We email you after every draw — the date, category and cut-off score. That’s it.</p>
-          </div>
-          <form id="subForm" class="sub-form" novalidate>
-            <div class="sub-row">
-              <input type="email" id="subEmail" name="email" placeholder="Your email address" aria-label="Email address" required autocomplete="email">
-              <button type="submit" id="subBtn">Subscribe free</button>
-            </div>
-            <p class="sub-msg" id="subMsg" role="status"></p>
-            <p class="fineprint" style="color:#b9aed6;margin-top:8px">Free. No spam — unsubscribe anytime.</p>
-          </form>
-        </div>
-      </section>
+
 
       <div class="layout">
         <!-- ================= FORM ================= -->
@@ -959,6 +935,59 @@
       </div>
 
       <!-- ================= DRAWS ================= -->
+      <!-- ======= price options + subscribe (moved down) ======= -->
+        <div class="price-strip" aria-label="Your three options">
+          <div class="pcard">
+            <div class="pcard-tag">DO IT YOURSELF</div>
+            <div class="pcard-price">FREE</div>
+            <ul>
+              <li>Your CRS score on the new Nov 2026 rules</li>
+              <li>Latest draw cut-offs, updated daily</li>
+              <li>Instant, on this page — no signup</li>
+            </ul>
+            <a class="pcard-btn ghost" href="#crsForm">Start free ↓</a>
+          </div>
+          <div class="pcard featured">
+            <div class="pcard-tag">FULL REPORT</div>
+            <div class="pcard-price"><span class="rp-price">$4.99</span> <small>one-time</small></div>
+            <ul>
+              <li>Everything in Free, <b>plus</b>:</li>
+              <li>Your full point-by-point breakdown, unlocked</li>
+              <li>Chances &amp; possibilities in every pathway + personal plan</li>
+              <li>The designed 5-page PDF report</li>
+            </ul>
+            <a class="pcard-btn gold" href="#premium">See the full report ↓</a>
+          </div>
+          <div class="pcard dark">
+            <div class="pcard-tag">DONE WITH YOU</div>
+            <div class="pcard-price"><span class="dfy-price">$9.99</span> <small>one-time</small></div>
+            <ul>
+              <li>Not sure how to use the calculator?</li>
+              <li>We go through the questions with you on WhatsApp</li>
+              <li>Your personal score + full report sent to you</li>
+            </ul>
+            <a class="pcard-btn wa" href="https://wa.me/12265774101?text=Hi%2C%20I%27d%20like%20my%20personal%20CRS%20score%20calculated%20(%249.99).%20Please%20help%20me%20get%20started." target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <p class="help-line">Not sure how to use the calculator? <a href="https://wa.me/12265774101?text=Hi%2C%20I%27d%20like%20my%20personal%20CRS%20score%20calculated%20(%249.99).%20Please%20help%20me%20get%20started." target="_blank" rel="noopener">WhatsApp us</a> — we’ll calculate your personal score with you for <span class="dfy-price">$9.99</span>.</p>
+
+      <section class="subscribe" aria-labelledby="h-sub">
+        <div class="sub-in">
+          <div>
+            <h2 id="h-sub">Never miss a draw — free email alerts</h2>
+            <p style="margin:8px 0 0">We email you after every draw — the date, category and cut-off score. That’s it.</p>
+          </div>
+          <form id="subForm" class="sub-form" novalidate>
+            <div class="sub-row">
+              <input type="email" id="subEmail" name="email" placeholder="Your email address" aria-label="Email address" required autocomplete="email">
+              <button type="submit" id="subBtn">Subscribe free</button>
+            </div>
+            <p class="sub-msg" id="subMsg" role="status"></p>
+            <p class="fineprint" style="color:#b9aed6;margin-top:8px">Free. No spam — unsubscribe anytime.</p>
+          </form>
+        </div>
+      </section>
+
       <div class="section-head">
         <h2>Latest Express Entry draws</h2>
         <p>The most recent IRCC rounds of invitations, checked November 26, 2026. PNP cut-offs look high because they include the 600 nomination points.</p>
@@ -1081,6 +1110,84 @@
   .pg-body li{margin:5px 0}
   .pg-sample{background:#efe9fa;border-radius:11px;padding:12px 14px;font-style:italic;margin:8px 0}
 </style>
+      <!-- ================= RCIC DIRECTORY ================= -->
+      <section class="card" id="rcic" aria-labelledby="h-rcic" style="margin-top:26px">
+        <h2 id="h-rcic">Need personal advice? Talk to a licensed RCIC</h2>
+        <p class="muted" style="max-width:760px">This calculator shows you the grid — a licensed consultant gives you personal advice on <b>your</b> case. Only RCICs (Regulated Canadian Immigration Consultants) and lawyers may legally charge for immigration advice in Canada. Below are 10 established firms whose consultants' licences we verified on Dec 3, 2026. They are independent firms — not part of CRS Velvook — and each sets its own consultation fees. Before you pay anyone, always confirm their licence free on the <a href="https://register.college-ic.ca" target="_blank" rel="noopener">CICC public register</a>.</p>
+        <div class="rcic-grid">
+        <div class="rcic-card">
+          <h3>Ask Kubeir Immigration Services</h3>
+          <p class="rcic-who"><b>Kubeir Kamal</b> <span class="rcic-badge">RCIC R706180</span></p>
+          <p class="rcic-meta">📍 Toronto (North York) · PR, study &amp; work permits</p>
+          <p class="rcic-contact">📞 <a href="tel:+14377773777">+1 437 777 3777</a><br>✉️ <a href="mailto:hello@askkubeir.com">hello@askkubeir.com</a></p>
+          <a class="rcic-btn" href="https://www.askkubeir.com/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Parsai Immigration Services</h3>
+          <p class="rcic-who"><b>Alireza (Al) Parsai</b> <span class="rcic-badge">RCIC R417039</span></p>
+          <p class="rcic-meta">📍 Toronto · Complex cases &amp; IRB representation</p>
+          <p class="rcic-contact">📞 <a href="tel:+14169019115">+1 416-901-9115</a><br>✉️ <a href="mailto:info@settler.ca">info@settler.ca</a></p>
+          <a class="rcic-btn" href="https://www.settler.ca/english/contact-us/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>RightWay Canada Immigration Services</h3>
+          <p class="rcic-who"><b>Elina Grigoryan</b> <span class="rcic-badge">RCIC R517480</span></p>
+          <p class="rcic-meta">📍 Toronto · Express Entry, OINP, sponsorship</p>
+          <p class="rcic-contact">📞 <a href="tel:+16474947977">+1 (647) 494-7977</a><br>✉️ <a href="mailto:info@rightwaycanada.com">info@rightwaycanada.com</a></p>
+          <a class="rcic-btn" href="https://rightwaycanada.com/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Amir Ismail &amp; Associates</h3>
+          <p class="rcic-who"><b>Amir Ismail</b> <span class="rcic-badge">RCIC R412319</span></p>
+          <p class="rcic-meta">📍 Toronto · Express Entry, PNP &amp; sponsorship</p>
+          <p class="rcic-contact">📞 <a href="tel:+16478350660">+1 647 835 0660</a><br>✉️ <a href="mailto:info@amirismail.com">info@amirismail.com</a></p>
+          <a class="rcic-btn" href="https://www.amirismail.com/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>MAK Canadian Immigration Services</h3>
+          <p class="rcic-who"><b>Usman Khalil</b> <span class="rcic-badge">RCIC R709592</span></p>
+          <p class="rcic-meta">📍 Mississauga · Business immigration &amp; Express Entry</p>
+          <p class="rcic-contact">📞 <a href="tel:+16478328531">+1 647 832 8531</a><br>✉️ <a href="mailto:info@makimmigration.ca">info@makimmigration.ca</a></p>
+          <a class="rcic-btn" href="https://makimmigration.ca" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Commonwealth Migration Group</h3>
+          <p class="rcic-who"><b>Pankaj Khanna</b> <span class="rcic-badge">RCIC R711256</span></p>
+          <p class="rcic-meta">📍 Brampton · Express Entry, PNP &amp; permits</p>
+          <p class="rcic-contact">📞 <a href="tel:+19429913999">+1 942 991 3999</a><br>✉️ <a href="mailto:info@commonwealthmigration.ca">info@commonwealthmigration.ca</a></p>
+          <a class="rcic-btn" href="https://commonwealthmigration.ca/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Go Far Global</h3>
+          <p class="rcic-who"><b>Rami Mamar</b> <span class="rcic-badge">RCIC R515110</span></p>
+          <p class="rcic-meta">📍 Toronto · Study permits &amp; Express Entry</p>
+          <p class="rcic-contact">📞 <a href="tel:+16479966147">+1 (647) 996-6147</a><br>✉️ <a href="mailto:info@gofarglobal.com">info@gofarglobal.com</a></p>
+          <a class="rcic-btn" href="https://www.gofarglobal.com" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Perez McKenzie Immigration</h3>
+          <p class="rcic-who"><b>Jenny Perez</b> <span class="rcic-badge">RCIC R423103</span></p>
+          <p class="rcic-meta">📍 Vancouver · PR, PNP &amp; work permits</p>
+          <p class="rcic-contact">📞 <a href="tel:+17786509700">+1 (778) 650-9700</a></p>
+          <a class="rcic-btn" href="http://www.pmimmigration.com/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Canada Abroad</h3>
+          <p class="rcic-who"><b>Deanne Acres-Lans</b> <span class="rcic-badge">RCIC R508363</span></p>
+          <p class="rcic-meta">📍 Ottawa · Consultations &amp; application file reviews</p>
+          <p class="rcic-contact">📞 <a href="tel:+12894004007">+1 (289) 400 4007 (WhatsApp)</a><br>✉️ <a href="mailto:info@canadaabroad.com">info@canadaabroad.com</a></p>
+          <a class="rcic-btn" href="https://canadaabroad.com/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        <div class="rcic-card">
+          <h3>Canadim</h3>
+          <p class="rcic-who"><b>Lojain Azzam, RCIC-IRB</b> <span class="rcic-badge">RCIC R1053496</span></p>
+          <p class="rcic-meta">📍 Montreal · Permanent residence · full-service law firm</p>
+          <p class="rcic-contact">📞 <a href="tel:+15149899700">+1 514-989-9700</a><br>✉️ <a href="mailto:info@canadim.com">info@canadim.com</a></p>
+          <a class="rcic-btn" href="https://www.canadim.com/" target="_blank" rel="noopener">Visit website →</a>
+        </div>
+        </div>
+      </section>
+
 <section class="card pnp" id="pnpHub" aria-labelledby="h-pnp">
   <h2 id="h-pnp" style="font-size:24px;font-weight:900">Provincial Nominee Programs — check your points by province</h2>
   <p style="margin:8px 0 0">A provincial nomination adds <b>+600 points</b> to your CRS score — for most people below the federal cut-offs, this is the real path. Every province scores you differently, on its own official grid. Pick a province, answer its questions, and see your points with every factor explained. Free, like the CRS score.</p>
@@ -3292,5 +3399,49 @@
       });
     })();
     </script>
-  </body>
+      <!-- ======= score mascot ======= -->
+    <div id="mascot" aria-hidden="true">
+      <div class="bubble" role="complementary" aria-label="Score reminder">
+        <button class="x" id="mascotClose" aria-label="Close">✕</button>
+        <p><b>Hi!</b> 👋 You can calculate your CRS score <b>right now</b> — it's FREE and takes about 2 minutes!</p>
+        <button class="go" id="mascotGo">Calculate my score ↓</button>
+      </div>
+      <svg viewBox="0 0 96 116" width="96" height="116" aria-hidden="true">
+        <ellipse cx="48" cy="110" rx="24" ry="4.5" fill="rgba(35,2,81,.18)"/>
+        <g class="leg leg-l"><rect x="40" y="76" width="7.5" height="26" rx="3.5" fill="#3b2a63"/><rect x="37.5" y="99" width="13" height="6" rx="3" fill="#c8102e"/></g>
+        <g class="leg leg-r"><rect x="49" y="76" width="7.5" height="26" rx="3.5" fill="#2c1c50"/><rect x="46.5" y="99" width="13" height="6" rx="3" fill="#c8102e"/></g>
+        <g class="body-bob">
+          <rect x="35" y="44" width="27" height="36" rx="9" fill="#230251"/>
+          <rect x="35" y="66" width="27" height="4.5" fill="#fbaf00"/>
+          <g class="arm-wave"><rect x="59" y="42" width="7" height="24" rx="3.5" fill="#230251" transform="rotate(-38 62 44)"/><circle cx="71" cy="24" r="4.6" fill="#f2c19b"/></g>
+          <rect x="30.5" y="47" width="7" height="23" rx="3.5" fill="#2c1c50" transform="rotate(14 34 48)"/>
+          <circle cx="48.5" cy="29" r="13.5" fill="#f2c19b"/>
+          <path d="M35 27a13.5 13.5 0 0 1 27 0z" fill="#230251"/>
+          <rect x="33" y="25.5" width="31" height="4.6" rx="2.3" fill="#fbaf00"/>
+          <circle cx="43.8" cy="30" r="1.6" fill="#22103f"/><circle cx="53.2" cy="30" r="1.6" fill="#22103f"/>
+          <path d="M44 36.5q4.5 3.4 9 0" stroke="#22103f" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <script>
+    (function(){
+      var seen=false; try{ seen=!!sessionStorage.getItem('crsMascotSeen'); }catch(e){}
+      if(seen) return;
+      var m=document.getElementById('mascot'); if(!m) return;
+      try{ sessionStorage.setItem('crsMascotSeen','1'); }catch(e){}
+      var reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+      var gone=false;
+      function leave(){ if(gone) return; gone=true; m.classList.remove('show-bubble','stopped'); m.classList.add('running'); m.style.transitionDuration='2.1s'; m.style.left='106vw'; setTimeout(function(){ m.style.display='none'; },2300); }
+      document.getElementById('mascotClose').addEventListener('click',leave);
+      document.getElementById('mascotGo').addEventListener('click',function(){ var f=document.getElementById('crsForm'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); leave(); });
+      setTimeout(function(){
+        m.setAttribute('aria-hidden','false');
+        if(reduce){ m.style.transition='none'; m.style.left='18px'; m.classList.add('show-bubble'); setTimeout(leave,9000); return; }
+        m.classList.add('running');
+        m.style.left='min(36vw, 420px)';
+        setTimeout(function(){ m.classList.remove('running'); m.classList.add('stopped','show-bubble'); setTimeout(leave,9000); },2550);
+      },1000);
+    })();
+    </script>
+</body>
 </html>
