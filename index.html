@@ -521,6 +521,13 @@
       @media (prefers-reduced-motion: reduce){.news-track{animation:none}}
       #crsForm .card>h2{background:linear-gradient(92deg,#230251,#4b1178);color:#fff;padding:11px 14px;border-radius:10px;border-bottom:3px solid #fbaf00;margin:0 0 14px}
       #crsForm .card>h2 .stepnum{background:#fbaf00;color:#230251}
+      .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #e3dcf5;border-radius:14px;padding:18px 10px;margin:0 0 18px}
+      .stat{text-align:center;padding:4px 10px;border-left:1px solid #eee7fb}
+      .stat:first-child{border-left:none}
+      .stat-num{display:block;font-size:32px;font-weight:900;color:#22103f;line-height:1.1}
+      .stat-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7fa8;margin-top:5px;font-weight:700}
+      .stat-sub{display:block;font-size:12px;color:#5c5470;margin-top:2px}
+      @media (max-width:640px){.stats-strip{grid-template-columns:repeat(2,1fr);gap:14px 0}.stat:nth-child(3){border-left:none}}
       .tabnav{position:sticky;top:0;z-index:40;background:#230251;box-shadow:0 3px 12px rgba(35,2,81,.28)}
       .tabnav-in{max-width:1200px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 8px}
       .tabnav-in::-webkit-scrollbar{display:none}
@@ -661,6 +668,13 @@
           <span class="chip">Latest round: <b>STEM occupations · Nov 26, 2026</b></span>
         </div>
       </header>
+
+      <div class="stats-strip" id="statsStrip" aria-label="Key numbers">
+        <div class="stat"><span class="stat-num" id="statItas" data-target="0" data-format="k">0</span><span class="stat-label">Invitations issued</span><span class="stat-sub" id="statItasSub">in the latest Express Entry rounds</span></div>
+        <div class="stat"><span class="stat-num" data-target="9">0</span><span class="stat-label">PNP calculators</span><span class="stat-sub">one per province</span></div>
+        <div class="stat"><span class="stat-num" data-target="186">0</span><span class="stat-label">High-wage occupations</span><span class="stat-sub">in the occupation finder</span></div>
+        <div class="stat"><span class="stat-num" data-target="1270">0</span><span class="stat-label">Maximum CRS score</span><span class="stat-sub">under the 2026 rules</span></div>
+      </div>
 
       <!-- ================= DRAW ALERTS SUBSCRIBE ================= -->
 
@@ -2548,6 +2562,51 @@
         {date:"Oct 16, 2026", name:"French-language proficiency", cut:435, itas:5000},
         {date:"Oct 15, 2026", name:"Canadian Experience Class", cut:519, itas:2500}
       ];
+
+      /* ============ STATS COUNT-UP ============ */
+      (function(){
+        var strip = document.getElementById('statsStrip');
+        if(!strip) return;
+        var totalItas = 0;
+        for(var i=0;i<DRAWS.length;i++) totalItas += DRAWS[i].itas||0;
+        var itasEl = document.getElementById('statItas');
+        itasEl.setAttribute('data-target', totalItas);
+        document.getElementById('statItasSub').textContent = 'in the latest ' + DRAWS.length + ' Express Entry rounds';
+        var nums = strip.querySelectorAll('.stat-num');
+        function finalText(el){
+          var t = +el.getAttribute('data-target');
+          if(el.getAttribute('data-format')==='k' && t>=1000) return Math.round(t/1000) + 'K+';
+          return t.toLocaleString('en-CA');
+        }
+        function midText(el, v){
+          var t = +el.getAttribute('data-target');
+          if(el.getAttribute('data-format')==='k' && v>=1000) return Math.floor(v/1000) + 'K+';
+          return Math.round(v).toLocaleString('en-CA');
+        }
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var done = false;
+        function run(){
+          if(done) return; done = true;
+          nums.forEach(function(el){
+            var t = +el.getAttribute('data-target');
+            if(reduce){ el.textContent = finalText(el); return; }
+            var start = null;
+            function step(ts){
+              if(!start) start = ts;
+              var p = Math.min((ts-start)/1500, 1);
+              var eased = 1 - Math.pow(1-p, 3);
+              el.textContent = (p>=1) ? finalText(el) : midText(el, t*eased);
+              if(p<1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }
+        if('IntersectionObserver' in window){
+          var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ run(); io.disconnect(); } }, {threshold:.35});
+          io.observe(strip);
+        }
+        setTimeout(run, 2200);
+      })();
       function pathways(inp, res){
         var list=[];
         if(inp.pnp) list.push({name:"Provincial Nominee round", cut:761, note:"nomination in hand"});
