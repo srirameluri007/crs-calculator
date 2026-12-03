@@ -409,6 +409,10 @@
       @media (min-width:1760px){
         .rail{display:block}
         .rail-left{left:calc(50% - 862px)}
+      .ystat{padding:9px 0;border-top:1px solid var(--line)}
+      .ystat b{display:block;font-size:24px;color:var(--ink);line-height:1.15}
+      .ystat span{display:block;font-size:13px;font-weight:700;color:var(--purple)}
+      .ystat small{display:block;font-size:12px;color:var(--muted)}
         .rail-right{right:calc(50% - 862px)}
       }
       .rail .rcard{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 17px;margin-bottom:14px}
@@ -608,19 +612,14 @@
     </nav>
 
     <!-- ======= side rails (wide screens) ======= -->
-    <aside class="rail rail-left" aria-label="Latest cut-offs and CRS tips">
+    <aside class="rail rail-left" aria-label="Express Entry 2026 in numbers">
       <div class="rcard">
-        <h3>Recent cut-offs</h3>
-        <div class="rdraw"><div><span id="railN1">STEM occupations</span><span id="railD1">Nov 26, 2026</span></div><b id="railC1">547</b></div>
-        <div class="rdraw"><div><span id="railN2">French-language</span><span id="railD2">Nov 25, 2026</span></div><b id="railC2">401</b></div>
-        <div class="rdraw"><div><span id="railN3">Provincial Nominee</span><span id="railD3">Nov 23, 2026</span></div><b id="railC3">673</b></div>
-        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Full draw history is in the draws section below — updated every morning.</p>
-      </div>
-      <div class="rcard">
-        <h3>Points most people miss</h3>
-        <div class="tip"><b>French CLB 7:</b> up to +50 points — plus French-only draws that just cut off at 401.</div>
-        <div class="tip"><b>A PNP nomination is +600.</b> Bigger than a Master's, perfect IELTS and 3 years of work — combined.</div>
-        <div class="tip"><b>Your salary doesn't set your points.</b> Your occupation's median wage does — check your tier in Step 4.</div>
+        <h3>Express Entry — 2026 so far</h3>
+        <div class="ystat" style="border-top:none"><b id="ysItas">158,008</b><span>EE invitations issued in 2026</span><small>across <span id="ysRounds">68</span> rounds</small></div>
+        <div class="ystat"><b id="ysPnpRounds">22</b><span>PNP draws in Express Entry</span><small><span id="ysPnpItas">12,813</span> invitations</small></div>
+        <div class="ystat"><b id="ysCatRounds">28</b><span>Category-based draws</span><small><span id="ysCatItas">87,445</span> invitations — French, healthcare, STEM, trades &amp; more</small></div>
+        <div class="ystat"><b id="ysProvDraws">308</b><span>Provincial draws</span><small>across 11 jurisdictions</small></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">PNP allocations used: Alberta 98% · Saskatchewan 76% · Manitoba 73% — the provinces that publish counts.<br>Source: IRCC rounds data, 2026 year-to-date.</p>
       </div>
     </aside>
     <aside class="rail rail-right" aria-label="Follow and share">
