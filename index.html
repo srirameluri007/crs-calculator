@@ -525,13 +525,13 @@
       @media (prefers-reduced-motion: reduce){.news-track{animation:none}}
       #crsForm .card>h2{background:linear-gradient(92deg,#230251,#4b1178);color:#fff;padding:11px 14px;border-radius:10px;border-bottom:3px solid #fbaf00;margin:0 0 14px}
       #crsForm .card>h2 .stepnum{background:#fbaf00;color:#230251}
-      .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #e3dcf5;border-radius:14px;padding:18px 10px;margin:0 0 18px}
+      .stats-strip{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid #e3dcf5;border-radius:14px;padding:18px 10px;margin:0 0 18px}
       .stat{text-align:center;padding:4px 10px;border-left:1px solid #eee7fb}
       .stat:first-child{border-left:none}
       .stat-num{display:block;font-size:32px;font-weight:900;color:#22103f;line-height:1.1}
       .stat-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7fa8;margin-top:5px;font-weight:700}
       .stat-sub{display:block;font-size:12px;color:#5c5470;margin-top:2px}
-      @media (max-width:640px){.stats-strip{grid-template-columns:repeat(2,1fr);gap:14px 0}.stat:nth-child(3){border-left:none}}
+      @media (max-width:640px){.stats-strip{grid-template-columns:repeat(2,1fr);gap:14px 0}.stat:nth-child(odd){border-left:none}}
       .tabnav{position:sticky;top:0;z-index:40;background:#230251;box-shadow:0 3px 12px rgba(35,2,81,.28)}
       .tabnav-in{max-width:1200px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 8px}
       .tabnav-in::-webkit-scrollbar{display:none}
@@ -552,7 +552,7 @@
       .rcic-btn{margin-top:auto;display:block;background:#230251;color:#fbaf00;font-weight:800;text-align:center;padding:10px 12px;border-radius:10px;text-decoration:none}
       .rcic-btn:hover{background:#2e0a5e}
       #mascot{position:fixed;top:124px;left:-180px;width:110px;z-index:60;pointer-events:none;transition:left 2.4s linear}
-      #mascot .bubble{position:absolute;top:120px;left:44px;width:250px;background:#fff;border:2px solid #230251;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(35,2,81,.25);opacity:0;transform:scale(.7);transform-origin:top left;transition:opacity .35s,transform .35s;pointer-events:auto}
+      #mascot .bubble{position:absolute;top:120px;left:auto;right:6px;width:250px;background:#fff;border:2px solid #230251;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(35,2,81,.25);opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .35s,transform .35s;pointer-events:auto}
       #mascot.show-bubble .bubble{opacity:1;transform:scale(1)}
       #mascot .bubble p{margin:0 0 9px;font-size:14.5px;line-height:1.45;color:#22103f}
       #mascot .bubble .go{display:inline-block;background:#230251;color:#fbaf00;font-weight:800;border:none;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:14px}
@@ -576,7 +576,7 @@
       @keyframes swingB{from{transform:rotate(-32deg)}to{transform:rotate(36deg)}}
       @keyframes bobRun{from{transform:translateY(0)}to{transform:translateY(-4px)}}
       @keyframes tieFlutter{from{transform:rotate(0deg)}to{transform:rotate(-16deg)}}
-      @media (max-width:640px){#mascot{top:114px;transform:scale(.85);transform-origin:top left}#mascot .bubble{left:-6px;width:224px}}
+      @media (max-width:640px){#mascot{top:114px;transform:scale(.85);transform-origin:top left}#mascot .bubble{left:auto;right:6px;width:224px}}
     </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198571193081516" crossorigin="anonymous"></script>
 </head>
@@ -669,6 +669,7 @@
       </header>
 
       <div class="stats-strip" id="statsStrip" aria-label="Key numbers">
+        <div class="stat"><span class="stat-num" data-target="153" data-suffix="+">0</span><span class="stat-label">Visitors</span><span class="stat-sub">in our first week · counted by Google Analytics</span></div>
         <div class="stat"><span class="stat-num" id="statItas" data-target="0" data-format="k">0</span><span class="stat-label">Invitations issued</span><span class="stat-sub" id="statItasSub">in the latest Express Entry rounds</span></div>
         <div class="stat"><span class="stat-num" data-target="9">0</span><span class="stat-label">PNP calculators</span><span class="stat-sub">one per province</span></div>
         <div class="stat"><span class="stat-num" data-target="186">0</span><span class="stat-label">High-wage occupations</span><span class="stat-sub">in the occupation finder</span></div>
@@ -2575,12 +2576,12 @@
         function finalText(el){
           var t = +el.getAttribute('data-target');
           if(el.getAttribute('data-format')==='k' && t>=1000) return Math.round(t/1000) + 'K+';
-          return t.toLocaleString('en-CA');
+          return t.toLocaleString('en-CA') + (el.getAttribute('data-suffix')||'');
         }
         function midText(el, v){
           var t = +el.getAttribute('data-target');
           if(el.getAttribute('data-format')==='k' && v>=1000) return Math.floor(v/1000) + 'K+';
-          return Math.round(v).toLocaleString('en-CA');
+          return Math.round(v).toLocaleString('en-CA') + (el.getAttribute('data-suffix')||'');
         }
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var done = false;
@@ -3572,11 +3573,12 @@
       document.getElementById('mascotGo').addEventListener('click',function(){ var f=document.getElementById('crsForm'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); leave(); });
       setTimeout(function(){
         m.setAttribute('aria-hidden','false');
-        if(reduce){ m.style.transition='none'; m.style.left='18px'; m.classList.add('stopped','show-bubble'); setTimeout(leave,5000); return; }
-        var stopX=Math.max(14, Math.min(window.innerWidth*0.34, 420));
+        var wrapW=Math.min(1152, window.innerWidth-32);
+        var stopX=Math.max(14, Math.round(window.innerWidth/2 + wrapW/2 - 200));
+        if(reduce){ m.style.transition='none'; m.style.left=stopX+'px'; m.classList.add('stopped','show-bubble'); return; }
         m.classList.add('running');
         m.style.left=stopX+'px';
-        setTimeout(function(){ m.classList.remove('running'); m.classList.add('stopped','show-bubble'); setTimeout(leave,5000); },2550);
+        setTimeout(function(){ m.classList.remove('running'); m.classList.add('stopped','show-bubble'); },2550);
       },1000);
     })();
     </script>
