@@ -48,7 +48,7 @@
           "name": "What CRS score do I actually need for PR?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no fixed pass mark. IRCC invites the highest-ranked profiles in each round, so the cut-off moves. The latest rounds: STEM 547 (Nov 26, 2026), French-language 401 (Nov 25, 2026), PNP 673 (Nov 23, 2026). The most recent CEC round closed at 519 (Oct 15, 2026) and the last Transport round at 477 (Oct 28, 2026) — both before the Nov 3 rescoring, so they are not directly comparable to post–Nov 3 scores. A provincial nomination adds 600 points and effectively guarantees an invitation in a PNP round."
+            "text": "There is no fixed pass mark. IRCC invites the highest-ranked profiles in each round, so the cut-off moves: recent Canadian Experience Class rounds closed at 518–521, French-language rounds at 407–435, and the last Transport occupations round at 477. A provincial nomination adds 600 points and effectively guarantees an invitation in a PNP round."
           }
         },
         {
@@ -502,6 +502,18 @@
       .pnp-ticker:hover .pnp-ticker-track{animation-play-state:paused}
       .pnp-ticker-chunk{padding-right:16px}
       @keyframes pnpTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      .news-ticker{display:flex;align-items:stretch;background:#fff;border-bottom:2px solid #fbaf00;position:relative;z-index:6;overflow:hidden;font-family:Lato,system-ui,sans-serif}
+      .news-label{flex:0 0 auto;display:flex;align-items:center;background:#c8102e;color:#fff;font-weight:900;letter-spacing:.06em;font-size:13px;padding:9px 14px;white-space:nowrap}
+      .news-viewport{flex:1 1 auto;overflow:hidden;display:flex;align-items:center}
+      .news-track{display:inline-flex;white-space:nowrap;animation:newsTick 75s linear infinite;font-size:14.5px;font-weight:600;padding:9px 0}
+      .news-ticker:hover .news-track{animation-play-state:paused}
+      .news-chunk{display:inline-flex;align-items:center}
+      .news-item{color:#22103f;text-decoration:none;padding:0 8px}
+      .news-item:hover{color:#c77400;text-decoration:underline}
+      .news-item b{color:#c8102e;font-weight:900}
+      .news-sep{color:#c77400}
+      @keyframes newsTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @media (prefers-reduced-motion: reduce){.news-track{animation:none}}
     </style>
   </head>
   <body>
@@ -512,6 +524,16 @@
         <span class="pnp-ticker-chunk" aria-hidden="true">NEW — WE NOW HAVE PNP NOMINEE PROGRAM CALCULATORS • SASKATCHEWAN • MANITOBA • BRITISH COLUMBIA • ALBERTA • ONTARIO • NEW BRUNSWICK • PRINCE EDWARD ISLAND • NEWFOUNDLAND &amp; LABRADOR • QUEBEC • CHECK YOUR PROVINCIAL POINTS FREE • A NOMINATION ADDS +600 CRS POINTS •</span>
       </span>
     </a>
+    <!-- ======= immigration news ticker ======= -->
+    <div class="news-ticker" aria-label="Latest Canadian immigration news">
+      <span class="news-label">📰 LATEST NEWS</span>
+      <div class="news-viewport">
+        <div class="news-track">
+          <span class="news-chunk"><a class="news-item" href="https://keynoteimmigration.com/canada/immigration-updates" target="_blank" rel="noopener"><b>DEC 1</b> — Ontario's first Workforce Priority draws: 2,972 invitations (General 97+, Healthcare 89+, Francophone 92+)</a><span class="news-sep">•</span><a class="news-item" href="https://keynoteimmigration.com/canada/immigration-updates" target="_blank" rel="noopener"><b>DEC 1</b> — IRCC sets the 2027 study-permit cap: up to 403,000 permits (150,000 new + 253,000 extensions)</a><span class="news-sep">•</span><a class="news-item" href="https://newsletter.immigration.ca/p/express-entry-returns-three-draws-november-2026" target="_blank" rel="noopener"><b>NOV 26</b> — Express Entry is back: 3 draws in one week — STEM 547 · French 401 · PNP 673</a><span class="news-sep">•</span><a class="news-item" href="https://www.spscanada.com/canada-immigration-updates/" target="_blank" rel="noopener"><b>DEC 1</b> — IRCC fees rise: status restoration now $250.50</a><span class="news-sep">•</span><a class="news-item" href="https://moving2canada.com/2026/12/why-was-there-no-cec-draw-last-week-is-this-the-end-of-cec/" target="_blank" rel="noopener"><b>NOV 2026</b> — First month of 2026 with no CEC draw, as category-based draws take the lead</a><span class="news-sep">•</span><a class="news-item" href="https://keynoteimmigration.com/canada/immigration-updates" target="_blank" rel="noopener"><b>DEC 7</b> — Yukon opens its first 2027 nominee intake — employer EOIs until Dec 18</a><span class="news-sep">•</span></span>
+          <span class="news-chunk" aria-hidden="true"><a class="news-item" href="https://keynoteimmigration.com/canada/immigration-updates" target="_blank" rel="noopener" tabindex="-1"><b>DEC 1</b> — Ontario's first Workforce Priority draws: 2,972 invitations (General 97+, Healthcare 89+, Francophone 92+)</a><span class="news-sep">•</span><a class="news-item" href="https://keynoteimmigration.com/canada/immigration-updates" target="_blank" rel="noopener" tabindex="-1"><b>DEC 1</b> — IRCC sets the 2027 study-permit cap: up to 403,000 permits (150,000 new + 253,000 extensions)</a><span class="news-sep">•</span><a class="news-item" href="https://newsletter.immigration.ca/p/express-entry-returns-three-draws-november-2026" target="_blank" rel="noopener" tabindex="-1"><b>NOV 26</b> — Express Entry is back: 3 draws in one week — STEM 547 · French 401 · PNP 673</a><span class="news-sep">•</span><a class="news-item" href="https://www.spscanada.com/canada-immigration-updates/" target="_blank" rel="noopener" tabindex="-1"><b>DEC 1</b> — IRCC fees rise: status restoration now $250.50</a><span class="news-sep">•</span><a class="news-item" href="https://moving2canada.com/2026/12/why-was-there-no-cec-draw-last-week-is-this-the-end-of-cec/" target="_blank" rel="noopener" tabindex="-1"><b>NOV 2026</b> — First month of 2026 with no CEC draw, as category-based draws take the lead</a><span class="news-sep">•</span><a class="news-item" href="https://keynoteimmigration.com/canada/immigration-updates" target="_blank" rel="noopener" tabindex="-1"><b>DEC 7</b> — Yukon opens its first 2027 nominee intake — employer EOIs until Dec 18</a><span class="news-sep">•</span></span>
+        </div>
+      </div>
+    </div>
     <!-- ======= side rails (wide screens) ======= -->
     <aside class="rail rail-left" aria-label="Latest cut-offs and CRS tips">
       <div class="rcard">
@@ -939,7 +961,7 @@
       <!-- ================= DRAWS ================= -->
       <div class="section-head">
         <h2>Latest Express Entry draws</h2>
-        <p>The most recent IRCC rounds of invitations, checked December 1, 2026. PNP cut-offs look high because they include the 600 nomination points.</p>
+        <p>The most recent IRCC rounds of invitations, checked November 26, 2026. PNP cut-offs look high because they include the 600 nomination points.</p>
       </div>
       <div class="draws" id="drawGrid"></div>
 
@@ -2039,7 +2061,7 @@
       <div class="card faq">
         <details>
           <summary>What CRS score do I actually need for PR?</summary>
-          <p>There is no fixed pass mark. IRCC invites the highest-ranked profiles in each round, so the cut-off moves. The latest rounds: STEM 547 (Nov 26, 2026), French-language 401 (Nov 25, 2026), PNP 673 (Nov 23, 2026). The most recent CEC round closed at 519 (Oct 15, 2026) and the last Transport round at 477 (Oct 28, 2026) — both before the Nov 3 rescoring, so they are not directly comparable to post–Nov 3 scores. A provincial nomination adds 600 points and effectively guarantees an invitation in a PNP round.</p>
+          <p>There is no fixed pass mark. IRCC invites the highest-ranked profiles in each round, so the cut-off moves: recent Canadian Experience Class rounds closed at 518–521, French-language rounds at 407–435, and the last Transport occupations round at 477. A provincial nomination adds 600 points and effectively guarantees an invitation in a PNP round.</p>
         </details>
         <details>
           <summary>What changed on November 3, 2026?</summary>
@@ -2082,7 +2104,7 @@
       </div>
       <footer>
         <p><b>Disclaimer:</b> This calculator is an unofficial estimate based on IRCC’s published Comprehensive Ranking System criteria as of November 3, 2026. It is not affiliated with the Government of Canada or IRCC, is not immigration advice, and cannot guarantee an invitation or permanent residence. Immigration rules change — verify your score in the official IRCC tool before acting.</p>
-        <p>Sources: IRCC CRS criteria and rounds of invitations (via <a href="https://www.studyimmigration.com/blog/crs-score-calculator-explained/" target="_blank" rel="noopener">StudyImmigration’s CRS grid summary, checked Nov 13, 2026</a>), <a href="https://crscalculatorcanada.com/methodology/" target="_blank" rel="noopener">PointTally CRS methodology</a>, <a href="https://chkimmigration.ca/updates.php" target="_blank" rel="noopener">CHK Immigration draw tracker</a>, <a href="https://crsmeter.com/express-entry-draws/" target="_blank" rel="noopener">CRS Meter draw history</a>. Draw data checked December 1, 2026. The occupation finder’s high-wage tiers use IRCC’s 186-occupation list (Nov 3, 2026), cross-checked between two published copies: <a href="https://www.nextmovepath.com/tools/crs-calculator/high-wage-occupations/" target="_blank" rel="noopener">NextMovePath</a> and <a href="https://maplevisa.ca/express-entry/high-wage-occupations/" target="_blank" rel="noopener">MapleVisa</a> (both checked Nov 18, 2026).</p>
+        <p>Sources: IRCC CRS criteria and rounds of invitations (via <a href="https://www.studyimmigration.com/blog/crs-score-calculator-explained/" target="_blank" rel="noopener">StudyImmigration’s CRS grid summary, checked Nov 13, 2026</a>), <a href="https://crscalculatorcanada.com/methodology/" target="_blank" rel="noopener">PointTally CRS methodology</a>, <a href="https://chkimmigration.ca/updates.php" target="_blank" rel="noopener">CHK Immigration draw tracker</a>, <a href="https://crsmeter.com/express-entry-draws/" target="_blank" rel="noopener">CRS Meter draw history</a>. Draw data checked November 26, 2026. The occupation finder’s high-wage tiers use IRCC’s 186-occupation list (Nov 3, 2026), cross-checked between two published copies: <a href="https://www.nextmovepath.com/tools/crs-calculator/high-wage-occupations/" target="_blank" rel="noopener">NextMovePath</a> and <a href="https://maplevisa.ca/express-entry/high-wage-occupations/" target="_blank" rel="noopener">MapleVisa</a> (both checked Nov 18, 2026).</p>
       </footer>
     </div>
 
@@ -2386,12 +2408,12 @@
       function verdictFor(inp, res){
         var t=res.total;
         if(inp.pnp) return {cls:"good", title:"Excellent — nomination in hand", text:"With 600 PNP points your score sits above every recent PNP cut-off (761–772). Candidates in this position are invited in the next PNP round, subject to IRCC resuming rounds after the current pause."};
-        if(res.frMin>=7 && t>=435) return {cls:"good", title:"Strong — French pathway is open to you", text:"Your French (NCLC 7+) qualifies you for French-language rounds, which recently cut off at 401–435 — below your score. That is currently one of the most reliable routes to an invitation."};
+        if(res.frMin>=7 && t>=435) return {cls:"good", title:"Strong — French pathway is open to you", text:"Your French (NCLC 7+) qualifies you for French-language rounds, which recently cut off at 407–435 — below your score. That is currently one of the most reliable routes to an invitation."};
         if(t>=520) return {cls:"good", title:"Excellent chances", text:"Your score is at or above the latest Canadian Experience Class cut-off (519) and above every recent category-round cut-off. If you have a year of Canadian work, you are competitive in CEC rounds right now."};
         if(t>=480) return {cls:"good", title:"Strong chances", text:"You are above the latest Transport occupations cut-off (477) and within reach of CEC rounds (518–521). A small gain — one language band, one more year of Canadian work — would put you over the CEC line too."};
         if(t>=450) return {cls:"mid", title:"Competitive, not yet safe", text:"You would have cleared some 2026 category rounds, but you are below recent CEC cut-offs (518–521). The boost options below show the fastest realistic ways to close a gap of roughly "+(519-t)+" points to the CEC line."};
-        if(t>=407) return {cls:"mid", title:"Building — a clear gap to close", text:"Your score is in the range of recent French-language cut-offs (401–435), but without NCLC 7 French you can’t access those rounds. Realistically you need "+(480-t)+"+ more points to enter the competitive zone for category rounds — language gains and Canadian experience are the usual route."};
-        return {cls:"low", title:"Early stage — plan your points", text:"Most recent invitation rounds cut off between 401 and 547 (PNP rounds aside). At "+t+", focus on the highest-value moves first: language scores toward CLB 9, skilled Canadian experience, and — for many candidates — French or a provincial nomination."};
+        if(t>=407) return {cls:"mid", title:"Building — a clear gap to close", text:"Your score is in the range of recent French-language cut-offs (407–435), but without NCLC 7 French you can’t access those rounds. Realistically you need "+(480-t)+"+ more points to enter the competitive zone for category rounds — language gains and Canadian experience are the usual route."};
+        return {cls:"low", title:"Early stage — plan your points", text:"Most 2026 invitation rounds cut off between 407 and 521 (PNP rounds aside). At "+t+", focus on the highest-value moves first: language scores toward CLB 9, skilled Canadian experience, and — for many candidates — French or a provincial nomination."};
       }
 
       /* ============ BOOST SCENARIOS ============ */
