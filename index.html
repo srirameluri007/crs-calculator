@@ -528,6 +528,8 @@
       .stats-strip{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid #e3dcf5;border-radius:14px;padding:18px 10px;margin:0 0 18px}
       .stat{text-align:center;padding:4px 10px;border-left:1px solid #eee7fb}
       .stat:first-child{border-left:none}
+      .price-line{text-align:center;font-size:14.5px;color:var(--muted);margin:-4px 0 16px}
+      .price-line b{color:var(--ink)}
       .stat-num{display:block;font-size:32px;font-weight:900;color:#22103f;line-height:1.1}
       .stat-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7fa8;margin-top:5px;font-weight:700}
       .stat-sub{display:block;font-size:12px;color:#5c5470;margin-top:2px}
@@ -551,7 +553,7 @@
       .rcic-contact a{color:#230251;font-weight:700;text-decoration:none}
       .rcic-btn{margin-top:auto;display:block;background:#230251;color:#fbaf00;font-weight:800;text-align:center;padding:10px 12px;border-radius:10px;text-decoration:none}
       .rcic-btn:hover{background:#2e0a5e}
-      #mascot{position:fixed;top:124px;left:-180px;width:110px;z-index:60;pointer-events:none;transition:left 2.4s linear}
+      #mascot{position:absolute;top:124px;left:-180px;width:110px;z-index:60;pointer-events:none;transition:left 2.4s linear}
       #mascot .bubble{position:absolute;top:120px;left:auto;right:6px;width:250px;background:#fff;border:2px solid #230251;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(35,2,81,.25);opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .35s,transform .35s;pointer-events:auto}
       #mascot.show-bubble .bubble{opacity:1;transform:scale(1)}
       #mascot .bubble p{margin:0 0 9px;font-size:14.5px;line-height:1.45;color:#22103f}
@@ -675,6 +677,7 @@
         <div class="stat"><span class="stat-num" data-target="186">0</span><span class="stat-label">High-wage occupations</span><span class="stat-sub">in the occupation finder</span></div>
         <div class="stat"><span class="stat-num" data-target="1270">0</span><span class="stat-label">Maximum CRS score</span><span class="stat-sub">under the 2026 rules</span></div>
       </div>
+      <p class="price-line">✓ Your score is <b>FREE</b> · Full Report <b><span class="rp-price">$4.99</span> one-time</b> — breakdown, chances &amp; 5-page PDF · <b>No subscription</b></p>
 
       <!-- ================= DRAW ALERTS SUBSCRIBE ================= -->
 
@@ -2631,6 +2634,12 @@
 
       /* ============ BOOST SCENARIOS ============ */
       var scenario=null; /* override inputs object */
+      var userTouched=false; /* panel shows placeholders until the visitor answers */
+      ["input","change"].forEach(function(ev){
+        document.getElementById("crsForm").addEventListener(ev, function(){
+          if(!userTouched){ userTouched=true; recalc(); }
+        }, true);
+      });
       function boostOptions(inp, base){
         var opts=[];
         function tryOpt(label, sub, mutate){
@@ -2656,15 +2665,8 @@
       /* ============ RENDER ============ */
       var GROUP_TITLES={core:"A · Core / human capital factors", spouse:"B · Spouse / partner factors", trans:"C · Skill transferability (capped at 100)", add:"D · Additional points (capped at 600)"};
       function render(res, inp){
-        $("scoreTotal").textContent=res.total;
         var rsEl=$("reportScore"); if(rsEl) rsEl.textContent=res.total;
         $("bdTotal").textContent=res.total;
-        $("lgCore").textContent=res.core; $("lgSpouse").textContent=res.spouse;
-        $("lgTrans").textContent=res.trans; $("lgAdd").textContent=res.add;
-        $("barCore").style.width=(res.core/1270*100)+"%";
-        $("barSpouse").style.width=(res.spouse/1270*100)+"%";
-        $("barTrans").style.width=(res.trans/1270*100)+"%";
-        $("barAdd").style.width=(res.add/1270*100)+"%";
         /* breakdown */
         var html="", lastGroup="";
         res.rows.forEach(function(r){
@@ -2673,6 +2675,25 @@
           html+='<div class="bd-row"><span class="bt">'+r.label+'</span><span class="bp">'+r.pts+' <small>/ '+r.max+'</small></span><span class="bx">'+r.why+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></div>';
         });
         $("breakdown").innerHTML=html;
+        if(!userTouched){
+          $("scoreTotal").textContent="\u2014";
+          $("lgCore").textContent="\u2013"; $("lgSpouse").textContent="\u2013";
+          $("lgTrans").textContent="\u2013"; $("lgAdd").textContent="\u2013";
+          $("barCore").style.width="0%"; $("barSpouse").style.width="0%";
+          $("barTrans").style.width="0%"; $("barAdd").style.width="0%";
+          var vb0=$("verdictBox"); vb0.className="verdict mid";
+          $("verdictTitle").textContent="Your score builds here";
+          $("verdictText").textContent="Answer the questions in the form \u2014 your score, your chances and your fastest ways to gain points appear here live as you go. It takes about 2 minutes.";
+          $("pathList").innerHTML='<p class="hint" style="margin:0">Your standing against the latest rounds will appear here once you start answering.</p>';
+          return;
+        }
+        $("scoreTotal").textContent=res.total;
+        $("lgCore").textContent=res.core; $("lgSpouse").textContent=res.spouse;
+        $("lgTrans").textContent=res.trans; $("lgAdd").textContent=res.add;
+        $("barCore").style.width=(res.core/1270*100)+"%";
+        $("barSpouse").style.width=(res.spouse/1270*100)+"%";
+        $("barTrans").style.width=(res.trans/1270*100)+"%";
+        $("barAdd").style.width=(res.add/1270*100)+"%";
         /* verdict + paths (always based on the displayed score) */
         var v=verdictFor(inp,res);
         var vb=$("verdictBox"); vb.className="verdict "+v.cls;
@@ -2689,6 +2710,7 @@
         /* report CTA is a fixed Stripe Payment Link — do not overwrite it with the score */
       }
       function renderBoosts(inp, base){
+        if(!userTouched){ $("boostList").innerHTML='<p class="hint">Your fastest ways to gain points appear here once you start answering.</p>'; return; }
         var opts=boostOptions(inp, base), html="";
         if(!opts.length) html='<p class="hint">Your profile is already at or near the practical maximum for the main levers — a PNP nomination is the only large item left.</p>';
         opts.forEach(function(o,i){
@@ -3262,6 +3284,7 @@
             if(entry) selectNoc(entry);
           }
           Object.keys(d.rad||{}).forEach(function(n){ setRadio(n, d.rad[n]); });
+          userTouched=true;
           scenario=null; recalc();
           return true;
         }catch(e){ return false; }
