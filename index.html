@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#230251" />
+    <meta name="theme-color" content="#FAF4EA" />
     <title>CRS Calculator — Free Express Entry Score & PR Chances (2026)</title>
     <meta name="description" content="Free CRS calculator on IRCC's Nov 3, 2026 rules (max 1,270). Check your Express Entry score, the latest draw cut-offs and PNP points for 9 provinces — free." />
     <link rel="canonical" href="https://crs.velvook.com/" />
@@ -114,7 +114,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lato:wght@700;900&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       * { box-sizing: border-box; }
@@ -3476,5 +3476,120 @@
       start();
     })();
     </script>
+      <style>
+      /* ==== retheme (Dec 10, 2026): warm cream + peach + serif/script,
+         after the reference reel. Visual layer only — every feature,
+         word and number stays exactly as it was. Placed last so it
+         wins the cascade over the earlier theme blocks. ==== */
+      :root{
+        --bg:#FAF4EA; --surface:#FFFDF8; --surface2:#F5EBDC;
+        --ink:#262019; --muted:#857768; --line:#EADFCB;
+        --red:#262019; --red-dark:#171310; --red-soft:#FBE9DF;
+        --orange:#E8836B; --blue:#B44E2E; --green:#4E7A3A; --green-soft:#EAF2E2;
+        --amber:#B85C38; --amber-soft:#FBEEDF;
+        --shadow:0 1px 3px rgba(122,90,55,.07),0 10px 28px rgba(122,90,55,.09);
+        --radius:18px;
+      }
+      ::selection{background:#F2A488;color:#262019}
+      h1,h2,h3,.stat-num,.score-big,.pnp-score,.dfy-price{font-family:"Fraunces",Georgia,serif}
+      .section-head h2{font-size:30px;font-weight:600;letter-spacing:-.01em}
+
+      /* hero: airy, serif headline, script accent, soft peach glow */
+      .hero{padding:54px 0 16px;background:radial-gradient(900px 430px at 88% -12%,rgba(242,164,136,.35) 0%,rgba(242,164,136,0) 62%)}
+      .hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:600;letter-spacing:-.015em;line-height:1.08}
+      .hero h1 .accent{font-family:"Caveat",cursive;font-weight:700;color:#D96F4E;font-size:1.24em;letter-spacing:0}
+      .hero p.lede{font-size:17.5px;max-width:660px}
+      .leaf{background:linear-gradient(135deg,#F2A488,#E8836B);border-radius:16px}
+      .leaf svg{fill:#262019}
+      .chip{background:#FFFDF8}
+      .price-line{font-family:"Caveat",cursive;font-size:25px;color:#B44E2E;text-align:center}
+      .price-line b{color:#262019}
+      @keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .hero-top{animation:heroIn .6s ease both}
+      .hero .chips{animation:heroIn .6s ease .16s both}
+      .stats-strip{animation:heroIn .6s ease .3s both;background:#FFFDF8;border-color:var(--line);border-radius:18px}
+      .stat-num{color:#262019;font-weight:700}
+      .stat-label{color:#A08B74}
+
+      /* sticky nav + tickers */
+      .tabnav{background:rgba(250,244,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(122,90,55,.08)}
+      .tabnav a{color:#262019}
+      .tabnav a:hover,.tabnav a:focus{color:#D96F4E}
+      .pnp-ticker{background:#262019;color:#F2A488;border-bottom:2px solid #F2A488}
+      .news-ticker{background:#FFFDF8;border-bottom:2px solid var(--line)}
+      .news-item{color:#262019}
+      .news-item:hover{color:#D96F4E}
+      .news-sep{color:#E8836B}
+
+      /* black pill buttons, like the reel */
+      .cta{background:#262019;color:#FAF4EA;border-radius:999px;padding:14px 27px}
+      .cta:hover{background:#3A3128}
+      .cta-secondary{color:#262019;border:1.5px solid #262019;border-radius:999px;background:transparent}
+      .cta-secondary:hover{background:#FBE9DF}
+      .pcard-btn{border-radius:999px}
+      .pcard-btn.gold{background:#262019;color:#FAF4EA}
+      .pcard-btn.ghost{border:1.5px solid #262019;color:#262019}
+      .wa-btn{border-radius:999px}
+      .pg-pay,.pg-pdf{background:#262019;color:#FAF4EA;border-radius:999px}
+      .pg-pdf2{border:1.5px solid #262019;color:#262019;border-radius:999px}
+      .rcic-btn{background:#262019;color:#FAF4EA;border-radius:999px}
+      .rcic-btn:hover{background:#3A3128}
+      .sub-form button{background:#F2A488;color:#262019;border-radius:999px}
+      .sub-form input[type=email]{border-radius:999px;padding-left:19px;color:#262019}
+      #mascot .bubble{background:#FFFDF8;border:2px solid #262019;border-radius:16px}
+      #mascot .bubble p{color:#262019}
+      #mascot .bubble .go{background:#262019;color:#FAF4EA;border-radius:999px}
+
+      /* form cards + step numbers */
+      #crsForm .card>h2{background:linear-gradient(92deg,#F5EBDC,#FBE9DF);color:#262019;border-bottom:3px solid #F2A488;font-weight:600}
+      #crsForm .card>h2 .stepnum{background:#262019;color:#F2A488}
+      .stepnum{background:#F2A488;color:#262019}
+      .seg input,.age-row input[type="range"],.pnp-check input{accent-color:#E8836B}
+      .bd-row .bar i{background:linear-gradient(90deg,#F2A488,#E8836B)}
+
+      /* warm-black feature panels */
+      .score-card{background:linear-gradient(165deg,#33291F,#211A13);color:#F7EFE2}
+      .score-card .score-big{color:#F2A488}
+      .score-card .seg-core{background:#F2A488}
+      .score-card .boost:hover{border-color:#F2A488}
+      .score-card .boost-reset{color:#F2A488}
+      .dfy,.subscribe,.pnp-result{background:linear-gradient(160deg,#33291F,#211A13);color:#F7EFE2}
+      .dfy-price,.pnp-score{color:#F2A488}
+      .pcard.dark{background:linear-gradient(160deg,#33291F,#211A13);border-color:#262019;color:#F7EFE2}
+      .pcard.dark .pcard-price{color:#F2A488}
+      .premium{border-color:#F2A488}
+
+      /* salmon accents where gold used to be */
+      .price,.draw .cut,.report-score .rs,.vs-table th.full,.pcard.featured .pcard-price{color:#D96F4E}
+      .pcard.featured{border:2px solid #F2A488}
+      .hnum{background:#262019;color:#F2A488}
+      .rcic-card h3{color:#262019}
+      .rcic-badge{background:#FBE9DF;color:#B44E2E}
+      .rcic-contact a{color:#262019}
+
+      /* PNP hub */
+      #pnpHub{border:2px solid #F2A488;box-shadow:0 12px 34px rgba(232,131,107,.22)}
+      #h-pnp{background:linear-gradient(92deg,#F5EBDC,#FBE9DF);color:#262019;border-bottom:4px solid #F2A488;font-weight:600}
+      @keyframes pnpGlow{0%,100%{box-shadow:0 0 0 rgba(232,131,107,0)}50%{box-shadow:0 0 24px rgba(232,131,107,.55)}}
+      .pnp-tab{border:2px solid #D8C6AC;background:#FFFDF8;color:#262019}
+      .pnp-tab.on{background:#262019;color:#FAF4EA;border-color:#262019}
+      .pnp-guide{border:2px dashed #F2A488;background:#FFF9F1}
+      .pg-body h5{color:#262019}
+
+      /* side rails */
+      .rail h3{color:#262019}
+      .rail h3::after{background:#F2A488}
+      .rail .rdraw b{color:#D96F4E}
+      .rail .tip b{color:#262019}
+      .rail .follow{background:linear-gradient(160deg,#33291F,#211A13);color:#F7EFE2}
+      .rail .follow h3{color:#F2A488}
+      .rail .follow .dp{background:linear-gradient(135deg,#F2A488,#E8836B);color:#262019}
+      .rail .follow a.btn{background:#F2A488;color:#262019;border-radius:999px}
+
+      @media (prefers-reduced-motion: reduce){
+        .hero-top,.hero .chips,.stats-strip,
+        #breakdownBody:not(.hidden),#paidSections:not(.hidden),.pg-open:not(.hidden){animation:none}
+      }
+    </style>
   </body>
 </html>
