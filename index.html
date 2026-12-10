@@ -581,7 +581,26 @@
       @media (max-width:640px){#mascot{top:114px;transform:scale(.85);transform-origin:top left}#mascot .bubble{left:auto;right:6px;width:224px}}
     </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4198571193081516" crossorigin="anonymous"></script>
-</head>
+    <style>
+      /* ---- motion: gentle transitions & scroll reveal (Dec 10, 2026) ----
+         Calm and quick on purpose. The existing reduced-motion rule
+         (*{transition:none !important}) switches all of this off for
+         visitors who ask for less motion, and the reveal script also
+         checks that preference before hiding anything. */
+      .pcard,.draw,.rcic-card{transition:transform .25s ease,box-shadow .25s ease}
+      .pcard:hover,.draw:hover,.rcic-card:hover{transform:translateY(-3px)}
+      .cta,.cta-secondary,.pcard-btn,.wa-btn,.pg-pay,.boost,.pnp-tab,.tabnav a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+      .cta:active,.pcard-btn:active,.wa-btn:active,.pg-pay:active{transform:scale(.98)}
+      .boost:hover{transform:translateX(3px)}
+      .verdict{transition:background-color .45s ease,color .45s ease}
+      input,select,textarea{transition:border-color .2s ease,box-shadow .2s ease}
+      details>summary{transition:color .2s ease}
+      @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      #breakdownBody:not(.hidden),#paidSections:not(.hidden),.pg-open:not(.hidden){animation:fadeUp .45s ease both}
+      .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+      .reveal.in{opacity:1;transform:none}
+    </style>
+  </head>
   <body>
     <!-- ======= PNP ticker ======= -->
     <a class="pnp-ticker" href="#pnpHub" aria-label="New: PNP nominee program calculators for all provinces — jump to the calculators">
@@ -3379,5 +3398,37 @@
   }, 400);
 })();
 </script>
-</body>
+    <script>
+    /* Scroll reveal: blocks below the fold fade up gently as they arrive.
+       Anything already on screen at load is left exactly as it is, and
+       nothing is hidden at all when the visitor prefers reduced motion
+       or the browser has no IntersectionObserver. */
+    (function(){
+      if(!('IntersectionObserver' in window)) return;
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var sel = '.section-head, .layout .card, .price-strip .pcard, .subscribe, .draw, .premium, .dfy, #pnpHub, .rcic-card, details';
+      var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+      var vh = window.innerHeight || 800;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+            setTimeout(function(){ en.target.style.transitionDelay = ''; }, 1000);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -50px 0px' });
+      els.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < vh * 0.92) return; /* already in view: no animation */
+        el.classList.add('reveal');
+        if(el.classList.contains('pcard') || el.classList.contains('draw') || el.classList.contains('rcic-card')){
+          var sibs = Array.prototype.slice.call(el.parentNode.children);
+          el.style.transitionDelay = (sibs.indexOf(el) % 4) * 70 + 'ms';
+        }
+        io.observe(el);
+      });
+    })();
+    </script>
+  </body>
 </html>
