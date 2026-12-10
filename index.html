@@ -599,6 +599,8 @@
       #breakdownBody:not(.hidden),#paidSections:not(.hidden),.pg-open:not(.hidden){animation:fadeUp .45s ease both}
       .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
       .reveal.in{opacity:1;transform:none}
+      #mascot .m-head{transform-box:fill-box;transform-origin:50% 96%;will-change:transform}
+      #mascot .m-pupil{transform-box:fill-box;transform-origin:center}
     </style>
   </head>
   <body>
@@ -3333,6 +3335,7 @@
         <path d="M64 39l-9 12 3 6 8-13z" fill="#182238"/>
         <g transform="rotate(15 55 66)"><rect x="28" y="61" width="54" height="10.5" rx="5.2" fill="#46587c"/><circle cx="79" cy="66" r="4.4" fill="#9c6639"/></g>
         <g transform="rotate(-15 55 66)"><rect x="28" y="61" width="54" height="10.5" rx="5.2" fill="#22304f"/><circle cx="31" cy="66" r="4.4" fill="#9c6639"/></g>
+        <g class="m-head">
         <circle cx="41.5" cy="25" r="3.4" fill="#9c6639"/>
         <circle cx="68.5" cy="25" r="3.4" fill="#9c6639"/>
         <circle cx="55" cy="24" r="13.5" fill="#9c6639"/><path d="M42.8 21.5C43.5 31 48 37.5 55 37.5c7 0 11.5-6.5 12.2-16-1.4 6-6.2 9-12.2 9s-10.8-3-12.2-9z" fill="#241a12"/>
@@ -3340,11 +3343,12 @@
         <rect x="43" y="20" width="10.8" height="8.8" rx="2.6" fill="none" stroke="#7a4416" stroke-width="1.8"/>
         <rect x="56.2" y="20" width="10.8" height="8.8" rx="2.6" fill="none" stroke="#7a4416" stroke-width="1.8"/>
         <path d="M53.8 23.4h2.4" stroke="#7a4416" stroke-width="1.8"/>
-        <circle cx="48.4" cy="24.4" r="1.5" fill="#22242a"/>
-        <circle cx="61.6" cy="24.4" r="1.5" fill="#22242a"/>
+        <circle class="m-pupil" cx="48.4" cy="24.4" r="1.5" fill="#22242a"/>
+        <circle class="m-pupil" cx="61.6" cy="24.4" r="1.5" fill="#22242a"/>
         <path d="M44.5 17.8q4-1.8 8-.4M57.5 17.4q4-1.6 8 .4" stroke="#17130f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
         <path d="M55 26.5v3.2" stroke="#7c4b26" stroke-width="1.4" stroke-linecap="round"/>
         <path d="M50 34.2q5 2.6 10 0" stroke="#c98a6d" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+        </g>
       </svg>
     </div>
     <script>
@@ -3428,6 +3432,48 @@
         }
         io.observe(el);
       });
+    })();
+    </script>
+      <script>
+    /* Mascot cursor tracking: once he stops in the hero, his head and
+       eyes follow the visitor's mouse (the effect from the reference
+       reel, done with the existing SVG mascot — no 3D render needed).
+       Desktop pointers only; skipped for reduced-motion visitors.
+       He also blinks now and then while he stands there. */
+    (function(){
+      var m = document.getElementById('mascot');
+      if(!m) return;
+      if(window.matchMedia){
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if(!window.matchMedia('(pointer: fine)').matches) return;
+      }
+      var head = m.querySelector('.m-head');
+      var pupils = m.querySelectorAll('.m-pupil');
+      if(!head || !pupils.length) return;
+      var tx=0, ty=0, cx=0, cy=0, raf=null, nextBlink=performance.now()+2600, blinkUntil=0;
+      function start(){ if(!raf) raf = requestAnimationFrame(tick); }
+      function onMove(e){
+        if(!m.classList.contains('stopped')){ tx=0; ty=0; return; }
+        var r = m.getBoundingClientRect();
+        var hx = r.left + r.width/2, hy = r.top + r.height*0.2;
+        tx = Math.max(-1, Math.min(1, (e.clientX - hx) / (window.innerWidth/2)));
+        ty = Math.max(-1, Math.min(1, (e.clientY - hy) / (window.innerHeight/2)));
+        start();
+      }
+      function tick(now){
+        raf = null;
+        cx += (tx-cx)*0.09; cy += (ty-cy)*0.09;
+        if(now >= nextBlink){ blinkUntil = now + 130; nextBlink = now + 2800 + Math.random()*2200; }
+        var blink = now < blinkUntil ? 0.12 : 1;
+        head.style.transform = 'rotate(' + (cx*11).toFixed(2) + 'deg) translate(' + (cx*2.6).toFixed(2) + 'px,' + (cy*1.9).toFixed(2) + 'px)';
+        var pt = 'translate(' + (cx*2.3).toFixed(2) + 'px,' + (cy*1.7).toFixed(2) + 'px) scale(1,' + blink + ')';
+        for(var i=0;i<pupils.length;i++) pupils[i].style.transform = pt;
+        if(Math.abs(tx-cx) > 0.002 || Math.abs(ty-cy) > 0.002 || now < blinkUntil) start();
+        else if(m.classList.contains('stopped')) setTimeout(start, 700);
+      }
+      window.addEventListener('mousemove', onMove, {passive:true});
+      document.addEventListener('mouseleave', function(){ tx=0; ty=0; start(); });
+      start();
     })();
     </script>
   </body>
